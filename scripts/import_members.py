@@ -29,9 +29,18 @@ def clean_text(value):
 
 
 def normalized_name(value):
-    value = clean_text(value)
-    value = value.replace("ي", "ی").replace("ك", "ک")
-    value = re.sub(r"\s+", " ", value)
+    value = unicodedata.normalize("NFKC", clean_text(value)).lower()
+    value = re.sub(r"[\u0640\u200c\u200d\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", value)
+    translation = {
+        "ي": "ی", "ى": "ی", "ئ": "ی",
+        "ك": "ک",
+        "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا",
+        "ؤ": "و", "ة": "ه"
+    }
+    value = value.translate(str.maketrans(translation))
+    value = re.sub(r"[\u0653-\u065f\u0670]", "", value)
+    value = re.sub(r"[^\w\u0600-\u06ff]+", " ", value, flags=re.UNICODE)
+    value = re.sub(r"\s+", " ", value).strip()
     return value
 
 
