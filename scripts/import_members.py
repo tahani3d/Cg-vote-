@@ -93,6 +93,19 @@ def parse_directory(session):
     return records
 
 
+
+def extract_section(lines, heading, end_headings):
+    try:
+        start = lines.index(heading) + 1
+    except ValueError:
+        return []
+    end = len(lines)
+    for index in range(start, len(lines)):
+        if lines[index] in end_headings:
+            end = index
+            break
+    return [line for line in lines[start:end] if line]
+
 def enrich_profiles(session, records, delay):
     for index, record in enumerate(records):
         try:
@@ -104,6 +117,12 @@ def enrich_profiles(session, records, delay):
             lines = [line for line in lines if line]
             record["profile_text"] = "\n".join(lines)
             record["profile_details_status"] = "public_page_fetched"
+            match = re.search(r"[?&]qrc=([a-fA-F0-9]+)", record["source_profile_url"])
+            if match:
+                record["photo_url"] = "https://www.animationguild.ir/images/avatar/{0}.jpg".format(match.group(1))
+            record["education"] = extract_section(lines, "اطلاعات تحصیلی", ("شرکت در جشنواره هاو فستیوال ها", "سوابق کاری"))
+            record["festivals"] = extract_section(lines, "شرکت در جشنواره هاو فستیوال ها", ("سوابق کاری",))
+            record["work_history"] = extract_section(lines, "سوابق کاری", ("اشتراک در خبرنامه", "تماس با ما"))
         except requests.RequestException as exc:
             record["profile_details_status"] = "fetch_error"
             record["profile_fetch_error"] = str(exc)[:300]
