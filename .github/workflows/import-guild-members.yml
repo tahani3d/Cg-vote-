@@ -1,6 +1,9 @@
 name: Import Animation Guild Members
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       fetch_profiles:
