@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111522">
+<title>CG Vote | اعتبار حرفه‌ای</title>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--panel:#191f2e;--line:#2b3448;--muted:#9ba8bd;--text:#f4f6fb;--purple:#7868ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#30265e 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#9a8bff,#5545bf);display:grid;place-items:center;font-size:26px;font-weight:bold}.brand small,.muted{color:var(--muted)}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0}button{border:1px solid var(--line);background:#1b2230;color:#d9deeb;padding:10px 15px;border-radius:12px;cursor:pointer;font:inherit}.navbtn.active,button.primary{background:var(--purple);border-color:var(--purple);color:white}
+.hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#242044,#1a2130);margin-bottom:20px}.hero h1{font-size:clamp(25px,4vw,40px);margin:0 0 7px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.stat{background:#151b29;border:1px solid var(--line);border-radius:15px;padding:12px 18px;min-width:145px}.stat b{display:block;font-size:25px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0}.searchbox{display:flex;gap:10px;margin:14px 0}.searchbox input{width:100%;min-width:0;background:#101522;border:1px solid #3a4560;color:white;border-radius:13px;padding:15px;font:inherit;outline:none}.searchbox input:focus{border-color:#9a8bff;box-shadow:0 0 0 3px #7868ed30}
+.result-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:10px;margin-top:14px}.person{display:flex;align-items:center;gap:12px;text-align:right;background:#20283a;border:1px solid #303a50;border-radius:14px;padding:13px;color:white;text-decoration:none;min-width:0}.person:hover{border-color:#8d7fff;background:#282c46}.avatar{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#474173;color:#fff;font-size:18px}.pname{font-weight:bold;overflow-wrap:anywhere}.pid{font-size:11px;color:#aab5c9}.empty{padding:25px;text-align:center;color:var(--muted)}.pill{font-size:12px;background:#282343;color:#c7c0ff;border-radius:99px;padding:4px 10px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{background:#20283a;border:1px solid var(--line);padding:17px;border-radius:15px}.footer{padding:20px 0;color:var(--muted);font-size:12px;text-align:center}@media(max-width:600px){.wrap{padding:14px}.hero{padding:20px}.searchbox{flex-direction:column}.panel{padding:15px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">V</div><div><strong style="font-size:21px;letter-spacing:1px">CG VOTE</strong><br><small>اعتبار حرفه‌ای در صنعت خلاق</small></div></div><span class="pill">نسخه نمایشی</span></header>
+<nav><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="profile">پروفایل</button><button class="navbtn" data-tab="import">واردسازی</button><button class="navbtn" data-tab="vote">امتیازدهی</button></nav>
+<section id="home"><div class="hero"><h1>اعتبار، با رأی جامعه ساخته می‌شود.</h1><div class="muted">سامانه ارزیابی حرفه‌ای اشخاص، شرکت‌ها و پروژه‌های صنعت خلاق</div><div class="stats"><div class="stat"><b id="memberCount">۶۸۹</b><span class="muted">عضو واردشده از منبع انجمن</span></div><div class="stat"><b>۳</b><span class="muted">نوع هدف ارزیابی</span></div></div></div>
+<section class="panel"><h2 style="margin:0">جست‌وجوی اعضا</h2><p class="muted" style="margin:3px 0">جست‌وجو در تمام اعضای واردشده؛ مستقل از ترتیب نمایش و بدون حساسیت به شکل حروف عربی و فارسی.</p>
+<div class="searchbox"><input id="search" type="search" autocomplete="off" placeholder="نام یا بخشی از نام را وارد کنید..." aria-label="جست‌وجوی نام اعضا"><button id="clear">پاک کردن</button></div>
+<div class="result-head"><span id="resultCount">در حال بارگذاری فهرست کامل...</span><span>مرتب‌سازی: تطابق نزدیک‌تر</span></div><div id="results" class="results"><div class="empty">در حال دریافت فهرست اعضا...</div></div></section></section>
+<section id="profile" class="panel hidden"><h2>پروفایل حرفه‌ای</h2><div id="profileContent" class="muted">برای مشاهده پروفایل، یک عضو را از نتایج جست‌وجو انتخاب کنید.</div></section>
+<section id="import" class="panel hidden"><h2>مرکز واردسازی</h2><div class="grid"><div class="tile"><b>شخص</b><p class="muted">ثبت و تکمیل پروفایل فردی</p></div><div class="tile"><b>شرکت</b><p class="muted">ثبت اطلاعات سازمان و نماینده مجاز</p></div><div class="tile"><b>پروژه</b><p class="muted">ثبت پروژه و عوامل آن</p></div></div><p class="muted">اطلاعات واردشده پیش از انتشار نیازمند بررسی و تأیید مدیر سامانه است.</p></section>
+<section id="vote" class="panel hidden"><h2>امتیازدهی</h2><div class="grid"><div class="tile"><b>شخص</b><p class="muted">ارزیابی حرفه‌ای افراد</p></div><div class="tile"><b>پروژه</b><p class="muted">ارزیابی پروژه‌های ثبت‌شده</p></div><div class="tile"><b>شرکت</b><p class="muted">ارزیابی سازمان‌ها</p></div></div><p class="muted">ثبت رأی تا پیاده‌سازی احراز هویت و زیرساخت رأی‌گیری فعال نیست.</p></section>
+<footer class="footer">CG VOTE · داده‌های اعضا از فهرست عمومی انجمن صنفی فیلم‌سازان انیمیشن ایران · اطلاعات منبع به‌معنی احراز هویت در CG Vote نیست.</footer></main>
+<script>
+var members=[];
+var normalize=function(value){
+ return String(value||"").normalize("NFKC").toLowerCase()
+ .replace(/[\u0640\u200c\u200d\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"")
+ .replace(/[\u064a\u0649\u0626]/g,"ی").replace(/\u0643/g,"ک")
+ .replace(/[\u0623\u0625\u0622\u0671]/g,"ا").replace(/\u0624/g,"و").replace(/\u0629/g,"ه")
+ .replace(/[\u0653-\u065f\u0670]/g,"")
+ .replace(/[^\\p{L}\\p{N}]+/gu," ").trim().replace(/\s+/g," ");
+};
+var tokens=function(q){return normalize(q).split(" ").filter(Boolean)};
+var input=document.getElementById("search"),results=document.getElementById("results"),count=document.getElementById("resultCount");
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function showTab(name){document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name);});["home","profile","import","vote"].forEach(function(id){document.getElementById(id).classList.toggle("hidden",id!==name);});}
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab);});});
+function render(){
+ var raw=input.value,q=normalize(raw);
+ if(!q){results.innerHTML='<div class="empty">برای دیدن همه اعضا، نام یا بخشی از آن را جست‌وجو کنید.</div>';count.textContent="تمام "+members.length.toLocaleString("fa-IR")+" عضو در فهرست جست‌وجو هستند.";return;}
+ var parts=tokens(raw);
+ var found=members.map(function(m){var n=normalize(m.name),s=0;if(n===q)s=1000;else if(n.indexOf(q)===0)s=700;else if(n.indexOf(q)>=0)s=500;else if(parts.every(function(t){return n.indexOf(t)>=0;}))s=300;return {m:m,s:s};}).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s||a.m.name.localeCompare(b.m.name,"fa");});
+ count.textContent=found.length.toLocaleString("fa-IR")+" نتیجه از "+members.length.toLocaleString("fa-IR")+" عضو";
+ if(!found.length){results.innerHTML='<div class="empty">نتیجه‌ای پیدا نشد. املای نام یا بخشی از آن را امتحان کنید.</div>';return;}
+ results.innerHTML=found.slice(0,100).map(function(x){return '<a class="person" href="'+x.m.url+'" target="_blank" rel="noopener" data-id="'+x.m.id+'"><span class="avatar">'+escapeHtml(x.m.name.trim().charAt(0))+'</span><span style="min-width:0"><span class="pname">'+escapeHtml(x.m.name)+'</span><br><span class="pid">'+x.m.id+'</span></span></a>';}).join("");
+ results.querySelectorAll(".person").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();var m=members.find(function(x){return x.id===el.dataset.id;});if(m){document.getElementById("profileContent").innerHTML='<h3>'+escapeHtml(m.name)+'</h3><p class="muted">شناسه منبع: '+m.id+'</p><p><a href="'+m.url+'" target="_blank" rel="noopener" style="color:#b7adff">مشاهده پروفایل اصلی در انجمن ↗</a></p><p class="muted">عضویت در فهرست انجمن به‌تنهایی به‌معنی احراز هویت یا مالکیت این پروفایل در CG Vote نیست.</p>';showTab("profile");}});});
+}
+input.addEventListener("input",render);document.getElementById("clear").addEventListener("click",function(){input.value="";render();input.focus();});
+fetch("data/search-index.json").then(function(r){if(!r.ok)throw new Error("index load failed");return r.json();}).then(function(data){members=data.records||[];document.getElementById("memberCount").textContent=members.length.toLocaleString("fa-IR");render();}).catch(function(){count.textContent="خطا در دریافت فهرست اعضا";results.innerHTML='<div class="empty">فایل فهرست جست‌وجو در دسترس نیست.</div>';});
+</script></body></html>
