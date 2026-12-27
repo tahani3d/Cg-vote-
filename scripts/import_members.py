@@ -106,6 +106,56 @@ def extract_section(lines, heading, end_headings):
             break
     return [line for line in lines[start:end] if line]
 
+def extract_profile_photo(soup, profile_url, member_name, qrc):
+    candidates = []
+    for image in soup.select("img"):
+        attrs = image.attrs
+        raw_url = attrs.get("src") or attrs.get("data-src") or attrs.get("data-original")
+        if not raw_url and attrs.get("srcset"):
+            raw_url = attrs.get("srcset").split(",")[0].strip().split(" ")[0]
+        if not raw_url:
+            continue
+        image_url = urljoin(profile_url, raw_url.strip())
+        if not image_url.startswith(("http://", "https://")):
+            continue
+        if image_url.lower().endswith(".svg") or image_url.startswith("data:"):
+            continue
+        alt = clean_text(attrs.get("alt", ""))
+        title = clean_text(attrs.get("title", ""))
+        classes = attrs.get("class", [])
+        if isinstance(classes, str):
+            classes = classes.split()
+        class_text = " ".join(classes).lower()
+        score = 0
+        lower_url = image_url.lower()
+        if qrc and qrc.lower() in lower_url:
+            score += 100
+        if "avatar" in lower_url or "profile" in lower_url or "user" in lower_url:
+            score += 35
+        if "avatar" in class_text or "profile" in class_text or "user" in class_text:
+            score += 25
+        if alt and alt == member_name:
+            score += 50
+        if title and title == member_name:
+            score += 40
+        if score:
+            candidates.append((score, image_url, alt))
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    if candidates:
+        return candidates[0][1], candidates[0][2], [item[1] for item in candidates]
+    return None, "", []
+
+
+def value_after_label(lines, label):
+    try:
+        index = lines.index(label)
+    except ValueError:
+        return ""
+    if index + 1 < len(lines):
+        return lines[index + 1]
+    return ""
+
+
 def enrich_profiles(session, records, delay):
     for index, record in enumerate(records):
         try:
@@ -118,8 +168,16 @@ def enrich_profiles(session, records, delay):
             record["profile_text"] = "\n".join(lines)
             record["profile_details_status"] = "public_page_fetched"
             match = re.search(r"[?&]qrc=([a-fA-F0-9]+)", record["source_profile_url"])
-            if match:
-                record["photo_url"] = "https://www.animationguild.ir/images/avatar/{0}.jpg".format(match.group(1))
+            qrc = match.group(1) if match else ""
+            photo_url, photo_alt, photo_candidates = extract_profile_photo(
+                soup, record["source_profile_url"], record["name"], qrc
+            )
+            record["photo_url"] = photo_url
+            record["photo_alt"] = photo_alt
+            record["photo_candidates"] = photo_candidates
+            record["photo_status"] = "found_in_profile_html" if photo_url else "not_found_in_profile_html"
+            record["membership_start"] = value_after_label(lines, "تاریخ شروع عضویت")
+            record["membership_status"] = value_after_label(lines, "وضعیت")
             record["education"] = extract_section(lines, "اطلاعات تحصیلی", ("شرکت در جشنواره هاو فستیوال ها", "سوابق کاری"))
             record["festivals"] = extract_section(lines, "شرکت در جشنواره هاو فستیوال ها", ("سوابق کاری",))
             record["work_history"] = extract_section(lines, "سوابق کاری", ("اشتراک در خبرنامه", "تماس با ما"))
