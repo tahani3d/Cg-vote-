@@ -181,12 +181,48 @@ def enrich_profiles(session, records, delay):
             record["education"] = extract_section(lines, "اطلاعات تحصیلی", ("شرکت در جشنواره هاو فستیوال ها", "سوابق کاری"))
             record["festivals"] = extract_section(lines, "شرکت در جشنواره هاو فستیوال ها", ("سوابق کاری",))
             record["work_history"] = extract_section(lines, "سوابق کاری", ("اشتراک در خبرنامه", "تماس با ما"))
+            record["projects"] = parse_projects(record["work_history"])
         except requests.RequestException as exc:
             record["profile_details_status"] = "fetch_error"
             record["profile_fetch_error"] = str(exc)[:300]
 
         if index + 1 < len(records):
             time.sleep(delay)
+
+
+def parse_projects(work_history):
+    projects = []
+    current = []
+
+    def is_period_line(value):
+        return bool(re.search(r"(?:13|14|20)\\d{2}|\\d{4}\\s*[-–/]\\s*(?:(?:13|14|20)\\d{2}|\\d{2})|درحال ساخت|در حال ساخت|تولید", value))
+
+    for line in work_history:
+        current.append(line)
+        if is_period_line(line):
+            block = current[:]
+            current = []
+            if block:
+                projects.append({
+                    "title": block[0],
+                    "role": block[1] if len(block) > 1 else "",
+                    "organization": block[2] if len(block) > 2 else "",
+                    "credits": block[3:-1] if len(block) > 4 else [],
+                    "period": block[-1] if len(block) > 1 else "",
+                    "source_lines": block,
+                })
+
+    if current:
+        projects.append({
+            "title": current[0],
+            "role": current[1] if len(current) > 1 else "",
+            "organization": current[2] if len(current) > 2 else "",
+            "credits": current[3:] if len(current) > 3 else [],
+            "period": "",
+            "source_lines": current,
+        })
+
+    return projects
 
 
 def write_outputs(records):
