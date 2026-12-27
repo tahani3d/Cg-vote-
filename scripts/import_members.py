@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import argparse
+import csv
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+import unicodedata
+from datetime import datetime, timezone
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+SOURCE_URL = "https://www.animationguild.ir/user"
+SOURCE_NAME = "انجمن صنفی فیلم‌سازان انیمیشن ایران"
+USER_AGENT = "CGVoteMemberImporter/1.0 (public directory import)"
+OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
+
+
+def clean_text(value):
+    value = unicodedata.normalize("NFC", value or "")
+    value = value.replace("\u200c", "‌")
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def normalized_name(value):
+    value = clean_text(value)
+    value = value.replace("ي", "ی").replace("ك", "ک")
+    value = re.sub(r"\s+", " ", value)
+    return value
+
+
+def get_soup(session, url):
+    response = session.get(url, timeout=30)
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding or "utf-8"
+    return BeautifulSoup(response.text, "html.parser")
+
+
+def parse_directory(session):
+    soup = get_soup(session, SOURCE_URL)
+    records = []
+    seen_source_urls = set()
+
+    for anchor in soup.select("a[href]"):
+        name = clean_text(anchor.get_text(" ", strip=True))
+        href = anchor.get("href", "").strip()
+        profile_url = urljoin(SOURCE_URL, href)
+
+        if not name or not href:
+            continue
+        if "/qr/" not in profile_url:
+            continue
+        if "animationguild.ir" not in profile_url:
+            continue
+        if profile_url in seen_source_urls:
+            continue
+
+        seen_source_urls.add(profile_url)
+        records.append({
+            "source_record_id": "guild-" + str(len(records) + 1).zfill(4),
+            "name": name,
+            "normalized_name": normalized_name(name),
+            "source_organization": SOURCE_NAME,
+            "source_directory_url": SOURCE_URL,
+            "source_profile_url": profile_url,
+            "source_status": "listed",
+            "profile_details_status": "not_fetched",
+            "profile_text": None,
+            "education": [],
+            "work_history": [],
+            "projects": [],
+            "photo_url": None,
+            "identity_verified_by_cgvote": False,
+            "owner_claimed": False,
+            "imported_at": datetime.now(timezone.utc).isoformat(),
+        })
+
+    return records
+
+
+def enrich_profiles(session, records, delay):
+    for index, record in enumerate(records):
+        try:
+            soup = get_soup(session, record["source_profile_url"])
+            lines = [
+                clean_text(line)
+                for line in soup.get_text("\n").splitlines()
+            ]
+            lines = [line for line in lines if line]
+            record["profile_text"] = "\n".join(lines)
+            record["profile_details_status"] = "public_page_fetched"
+        except requests.RequestException as exc:
+            record["profile_details_status"] = "fetch_error"
+            record["profile_fetch_error"] = str(exc)[:300]
+
+        if index + 1 < len(records):
+            time.sleep(delay)
+
+
+def write_outputs(records):
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    json_path = os.path.join(OUTPUT_DIR, "members.json")
+    csv_path = os.path.join(OUTPUT_DIR, "members.csv")
+    db_path = os.path.join(OUTPUT_DIR, "members.sqlite3")
+
+    payload = {
+        "source": SOURCE_URL,
+        "source_organization": SOURCE_NAME,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "record_count": len(records),
+        "records": records,
+    }
+
+    with open(json_path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+
+    fields = [
+        "source_record_id", "name", "normalized_name",
+        "source_organization", "source_profile_url",
+        "source_status", "profile_details_status",
+        "identity_verified_by_cgvote", "owner_claimed",
+    ]
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for record in records:
+            writer.writerow({key: record.get(key) for key in fields})
+
+    connection = sqlite3.connect(db_path)
+    try:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS imported_members (
+                source_record_id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                normalized_name TEXT NOT NULL,
+                source_organization TEXT NOT NULL,
+                source_directory_url TEXT NOT NULL,
+                source_profile_url TEXT NOT NULL UNIQUE,
+                source_status TEXT NOT NULL,
+                profile_details_status TEXT NOT NULL,
+                profile_text TEXT,
+                education_json TEXT NOT NULL,
+                work_history_json TEXT NOT NULL,
+                projects_json TEXT NOT NULL,
+                photo_url TEXT,
+                identity_verified_by_cgvote INTEGER NOT NULL DEFAULT 0,
+                owner_claimed INTEGER NOT NULL DEFAULT 0,
+                imported_at TEXT NOT NULL
+            )
+        """)
+        connection.execute("DELETE FROM imported_members")
+        for record in records:
+            connection.execute("""
+                INSERT INTO imported_members VALUES (
+                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                )
+            """, (
+                record["source_record_id"],
+                record["name"],
+                record["normalized_name"],
+                record["source_organization"],
+                record["source_directory_url"],
+                record["source_profile_url"],
+                record["source_status"],
+                record["profile_details_status"],
+                record.get("profile_text"),
+                json.dumps(record.get("education", []), ensure_ascii=False),
+                json.dumps(record.get("work_history", []), ensure_ascii=False),
+                json.dumps(record.get("projects", []), ensure_ascii=False),
+                record.get("photo_url"),
+                int(record.get("identity_verified_by_cgvote", False)),
+                int(record.get("owner_claimed", False)),
+                record["imported_at"],
+            ))
+        connection.commit()
+    finally:
+        connection.close()
+
+    print("Imported source records: {0}".format(len(records)))
+    print("JSON: {0}".format(json_path))
+    print("CSV: {0}".format(csv_path))
+    print("SQLite: {0}".format(db_path))
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Import public Animation Guild directory entries."
+    )
+    parser.add_argument(
+        "--details",
+        action="store_true",
+        help="Fetch each public QR profile page as well as the directory."
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=0.8,
+        help="Seconds between profile requests when --details is enabled."
+    )
+    args = parser.parse_args()
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": USER_AGENT})
+
+    try:
+        records = parse_directory(session)
+        if args.details:
+            enrich_profiles(session, records, max(0.5, args.delay))
+        write_outputs(records)
+    except requests.RequestException as exc:
+        print("Source fetch failed: {0}".format(exc), file=sys.stderr)
+        return 1
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
