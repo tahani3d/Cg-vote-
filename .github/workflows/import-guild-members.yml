@@ -4,13 +4,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "data/**"
   workflow_dispatch:
     inputs:
       fetch_profiles:
-        description: Fetch each public member profile page (hundreds of requests)
+        description: Fetch each public member profile page
         required: true
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -32,10 +34,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Import directory
+      - name: Import directory and public profiles
+        env:
+          FETCH_PROFILES: ${{ github.event_name == 'push' || inputs.fetch_profiles == true }}
         run: |
-          if [ "${{ inputs.fetch_profiles }}" = "true" ]; then
-            python scripts/import_members.py --details
+          if [ "$FETCH_PROFILES" = "true" ]; then
+            python scripts/import_members.py --details --delay 0.8
           else
             python scripts/import_members.py
           fi
@@ -48,6 +52,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No member data changes."
           else
-            git commit -m "Import Animation Guild member directory"
+            git commit -m "Import Animation Guild member profiles"
             git push
           fi
