@@ -115,6 +115,7 @@ def enrich_profiles(session, records, delay):
 def write_outputs(records):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     json_path = os.path.join(OUTPUT_DIR, "members.json")
+    search_index_path = os.path.join(OUTPUT_DIR, "search-index.json")
     csv_path = os.path.join(OUTPUT_DIR, "members.csv")
     db_path = os.path.join(OUTPUT_DIR, "members.sqlite3")
 
@@ -128,6 +129,22 @@ def write_outputs(records):
 
     with open(json_path, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, ensure_ascii=False, indent=2)
+
+    search_payload = {
+        "source": SOURCE_URL,
+        "count": len(records),
+        "records": [
+            {
+                "id": record["source_record_id"],
+                "name": record["name"],
+                "url": record["source_profile_url"],
+                "normalized_name": normalized_name(record["name"]),
+            }
+            for record in records
+        ],
+    }
+    with open(search_index_path, "w", encoding="utf-8") as handle:
+        json.dump(search_payload, handle, ensure_ascii=False, indent=2)
 
     fields = [
         "source_record_id", "name", "normalized_name",
