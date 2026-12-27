@@ -22,30 +22,175 @@ nav{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0}button{border:1px solid va
 <section id="vote" class="panel hidden"><h2>امتیازدهی</h2><div class="grid"><div class="tile"><b>شخص</b><p class="muted">ارزیابی حرفه‌ای افراد</p></div><div class="tile"><b>پروژه</b><p class="muted">ارزیابی پروژه‌های ثبت‌شده</p></div><div class="tile"><b>شرکت</b><p class="muted">ارزیابی سازمان‌ها</p></div></div><p class="muted">ثبت رأی تا پیاده‌سازی احراز هویت و زیرساخت رأی‌گیری فعال نیست.</p></section>
 <footer class="footer">CG VOTE · داده‌های اعضا از فهرست عمومی انجمن صنفی فیلم‌سازان انیمیشن ایران · اطلاعات منبع به‌معنی احراز هویت در CG Vote نیست.</footer></main>
 <script>
-var members=[];
-var normalize=function(value){
- return String(value||"").normalize("NFKC").toLowerCase()
- .replace(/[\u0640\u200c\u200d\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"")
- .replace(/[\u064a\u0649\u0626]/g,"ی").replace(/\u0643/g,"ک")
- .replace(/[\u0623\u0625\u0622\u0671]/g,"ا").replace(/\u0624/g,"و").replace(/\u0629/g,"ه")
- .replace(/[\u0653-\u065f\u0670]/g,"")
- .replace(/[^a-z0-9\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]+/g," ").trim().replace(/\s+/g," ");
-};
-var tokens=function(q){return normalize(q).split(" ").filter(Boolean)};
-var input=document.getElementById("search"),results=document.getElementById("results"),count=document.getElementById("resultCount");
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function showTab(name){document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name);});["home","profile","import","vote"].forEach(function(id){document.getElementById(id).classList.toggle("hidden",id!==name);});}
-document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab);});});
-function render(){
- var raw=input.value,q=normalize(raw);
- if(!q){results.innerHTML='<div class="empty">برای دیدن همه اعضا، نام یا بخشی از آن را جست‌وجو کنید.</div>';count.textContent="تمام "+members.length.toLocaleString("fa-IR")+" عضو در فهرست جست‌وجو هستند.";return;}
- var parts=tokens(raw);
- var found=members.map(function(m){var n=normalize(m.name),s=0;if(n===q)s=1000;else if(n.indexOf(q)===0)s=700;else if(n.indexOf(q)>=0)s=500;else if(parts.every(function(t){return n.indexOf(t)>=0;}))s=300;return {m:m,s:s};}).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s||a.m.name.localeCompare(b.m.name,"fa");});
- count.textContent=found.length.toLocaleString("fa-IR")+" نتیجه از "+members.length.toLocaleString("fa-IR")+" عضو";
- if(!found.length){results.innerHTML='<div class="empty">نتیجه‌ای پیدا نشد. املای نام یا بخشی از آن را امتحان کنید.</div>';return;}
- results.innerHTML=found.map(function(x){return '<a class="person" href="'+x.m.url+'" target="_blank" rel="noopener" data-id="'+x.m.id+'"><span class="avatar">'+(x.m.photo_url?'<img src="'+escapeHtml(x.m.photo_url)+'" alt="'+escapeHtml(x.m.name)+'" loading="lazy" onerror="this.style.display=&quot;none&quot;;this.parentNode.textContent=this.alt.charAt(0);">':escapeHtml(x.m.name.trim().charAt(0)))+'</span><span style="min-width:0"><span class="pname">'+escapeHtml(x.m.name)+'</span><br><span class="pid">'+x.m.id+'</span></span></a>';}).join("");
- results.querySelectorAll(".person").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();var m=members.find(function(x){return x.id===el.dataset.id;});if(m){var section=function(title,items){if(!items||!items.length)return "";return '<div class="profile-section"><h4>'+title+'</h4><div class="profile-lines">'+items.map(function(v){return escapeHtml(v);}).join("<br>")+'</div></div>';};var photo=m.photo_url?'<div><img class="profile-photo" src="'+escapeHtml(m.photo_url)+'" alt="'+escapeHtml(m.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';"><div class="profile-photo" style="display:none;place-items:center;font-size:54px;color:#b7adff">'+escapeHtml(m.name.charAt(0))+'</div></div>':'<div class="profile-photo" style="display:grid;place-items:center;font-size:54px;color:#b7adff">'+escapeHtml(m.name.charAt(0))+'</div>';var details=(m.profile_text||"").split("\n");var start=details.indexOf("نام کامل");var end=details.indexOf("اشتراک در خبرنامه");var publicLines=start>=0?details.slice(start,end>=0?end:details.length):[];document.getElementById("profileContent").innerHTML='<div class="profile-layout"><div>'+photo+'</div><div><h2 style="margin-top:0">'+escapeHtml(m.name)+'</h2><p class="muted">شناسه منبع: '+escapeHtml(m.id)+'</p><p><a class="source-link" href="'+escapeHtml(m.url)+'" target="_blank" rel="noopener">مشاهده پروفایل اصلی در انجمن ↗</a></p><div class="profile-section"><h4>وضعیت عضویت در منبع انجمن</h4><div class="profile-lines">وضعیت: '+escapeHtml(m.membership_status||"در صفحه منبع درج نشده")+'<br>تاریخ شروع عضویت: '+escapeHtml(m.membership_start||"در صفحه منبع درج نشده")+'</div></div>'+section("اطلاعات تحصیلی",m.education)+section("شرکت در جشنواره‌ها و فستیوال‌ها",m.festivals)+section("سوابق کاری و آثار ثبت‌شده",m.work_history)+'<div class="profile-section"><h4>متن کامل اطلاعات عمومی ثبت‌شده در انجمن</h4><div class="profile-lines">'+publicLines.map(function(v){return escapeHtml(v);}).join("<br>")+'</div></div><p class="muted">این اطلاعات از صفحه عمومی انجمن استخراج شده‌اند؛ عضویت در فهرست انجمن به‌معنی احراز هویت یا مالکیت پروفایل در CG Vote نیست.</p></div></div>';showTab("profile");}});});
+var members = [];
+function normalize(value) {
+    return String(value || "").normalize("NFKC").toLowerCase()
+        .replace(/[\u0640\u200c\u200d\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "")
+        .replace(/[\u064a\u0649\u0626]/g, "ی").replace(/\u0643/g, "ک")
+        .replace(/[\u0623\u0625\u0622\u0671]/g, "ا").replace(/\u0624/g, "و").replace(/\u0629/g, "ه")
+        .replace(/[\u0653-\u065f\u0670]/g, "")
+        .replace(/[^a-z0-9\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]+/g, " ")
+        .trim().replace(/\s+/g, " ");
 }
-input.addEventListener("input",render);document.getElementById("clear").addEventListener("click",function(){input.value="";render();input.focus();});
-fetch("data/members.json").then(function(r){if(!r.ok)throw new Error("member data load failed");return r.json();}).then(function(data){members=(data.records||[]).map(function(m){m.id=m.source_record_id;m.url=m.source_profile_url;return m;});document.getElementById("memberCount").textContent=members.length.toLocaleString("fa-IR");render();}).catch(function(){count.textContent="خطا در دریافت اطلاعات اعضا";results.innerHTML='<div class="empty">فایل اطلاعات اعضا در دسترس نیست.</div>';});
+function el(tag, className, value) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined && value !== null) node.textContent = value;
+    return node;
+}
+function showTab(name) {
+    document.querySelectorAll("nav button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-tab") === name);
+    });
+    ["home", "profile", "import", "vote"].forEach(function(id) {
+        document.getElementById(id).classList.toggle("hidden", id !== name);
+    });
+}
+document.querySelectorAll("nav button").forEach(function(button) {
+    button.addEventListener("click", function() { showTab(button.getAttribute("data-tab")); });
+});
+var input = document.getElementById("search");
+var results = document.getElementById("results");
+var count = document.getElementById("resultCount");
+function showProfile(member) {
+    var content = document.getElementById("profileContent");
+    content.innerHTML = "";
+    var layout = el("div", "profile-layout");
+    var left = el("div");
+    var right = el("div");
+    if (member.photo_url) {
+        var photo = el("img", "profile-photo");
+        photo.src = member.photo_url;
+        photo.alt = member.name || "";
+        photo.onerror = function() {
+            photo.style.display = "none";
+            var fallback = el("div", "profile-photo");
+            fallback.style.display = "grid";
+            fallback.style.placeItems = "center";
+            fallback.style.fontSize = "54px";
+            fallback.textContent = (member.name || "?").charAt(0);
+            left.appendChild(fallback);
+        };
+        left.appendChild(photo);
+    } else {
+        var fallback = el("div", "profile-photo");
+        fallback.style.display = "grid";
+        fallback.style.placeItems = "center";
+        fallback.style.fontSize = "54px";
+        fallback.textContent = (member.name || "?").charAt(0);
+        left.appendChild(fallback);
+    }
+    right.appendChild(el("h2", "", member.name || ""));
+    right.appendChild(el("p", "muted", "شناسه منبع: " + (member.id || "")));
+    var source = el("a", "source-link", "مشاهده پروفایل اصلی در انجمن ↗");
+    source.href = member.url || "#";
+    source.target = "_blank";
+    source.rel = "noopener";
+    var sourceP = el("p");
+    sourceP.appendChild(source);
+    right.appendChild(sourceP);
+    var membership = el("div", "profile-section");
+    membership.appendChild(el("h4", "", "وضعیت عضویت در منبع انجمن"));
+    membership.appendChild(el("div", "profile-lines", "وضعیت: " + (member.membership_status || "در صفحه منبع درج نشده") + "\nتاریخ شروع عضویت: " + (member.membership_start || "در صفحه منبع درج نشده")));
+    right.appendChild(membership);
+    function addSection(title, items) {
+        if (!Array.isArray(items) || !items.length) return;
+        var section = el("div", "profile-section");
+        section.appendChild(el("h4", "", title));
+        section.appendChild(el("div", "profile-lines", items.join("\n")));
+        right.appendChild(section);
+    }
+    addSection("اطلاعات تحصیلی", member.education);
+    addSection("شرکت در جشنواره‌ها و فستیوال‌ها", member.festivals);
+    addSection("سوابق کاری و آثار ثبت‌شده", member.work_history);
+    var details = String(member.profile_text || "").split("\n");
+    var start = details.indexOf("نام کامل");
+    var end = details.indexOf("اشتراک در خبرنامه");
+    if (start >= 0) {
+        var publicSection = el("div", "profile-section");
+        publicSection.appendChild(el("h4", "", "متن کامل اطلاعات عمومی ثبت‌شده در انجمن"));
+        publicSection.appendChild(el("div", "profile-lines", details.slice(start, end >= 0 ? end : details.length).join("\n")));
+        right.appendChild(publicSection);
+    }
+    right.appendChild(el("p", "muted", "این اطلاعات از صفحه عمومی انجمن استخراج شده‌اند؛ عضویت در فهرست انجمن به‌معنی احراز هویت یا مالکیت پروفایل در CG Vote نیست."));
+    layout.appendChild(left);
+    layout.appendChild(right);
+    content.appendChild(layout);
+    showTab("profile");
+}
+function render() {
+    var raw = input.value;
+    var query = normalize(raw);
+    results.innerHTML = "";
+    if (!query) {
+        count.textContent = "تمام " + members.length.toLocaleString("fa-IR") + " عضو در فهرست جست‌وجو هستند.";
+        results.appendChild(el("div", "empty", "برای دیدن اعضا، نام یا بخشی از آن را جست‌وجو کنید."));
+        return;
+    }
+    var parts = query.split(" ").filter(Boolean);
+    var found = members.map(function(member) {
+        var name = normalize(member.name);
+        var score = 0;
+        if (name === query) score = 1000;
+        else if (name.indexOf(query) === 0) score = 700;
+        else if (name.indexOf(query) >= 0) score = 500;
+        else if (parts.every(function(part) { return name.indexOf(part) >= 0; })) score = 300;
+        return { member: member, score: score };
+    }).filter(function(item) { return item.score > 0; })
+      .sort(function(a, b) { return b.score - a.score || a.member.name.localeCompare(b.member.name, "fa"); });
+    count.textContent = found.length.toLocaleString("fa-IR") + " نتیجه از " + members.length.toLocaleString("fa-IR") + " عضو";
+    if (!found.length) {
+        results.appendChild(el("div", "empty", "نتیجه‌ای پیدا نشد. املای نام یا بخشی از آن را امتحان کنید."));
+        return;
+    }
+    found.forEach(function(item) {
+        var member = item.member;
+        var card = el("button", "person");
+        card.type = "button";
+        card.style.width = "100%";
+        var avatar = el("span", "avatar");
+        if (member.photo_url) {
+            var image = el("img");
+            image.src = member.photo_url;
+            image.alt = member.name || "";
+            image.loading = "lazy";
+            image.onerror = function() { image.remove(); avatar.textContent = (member.name || "?").charAt(0); };
+            avatar.appendChild(image);
+        } else {
+            avatar.textContent = (member.name || "?").charAt(0);
+        }
+        var label = el("span");
+        label.style.minWidth = "0";
+        label.appendChild(el("span", "pname", member.name || ""));
+        label.appendChild(el("br"));
+        label.appendChild(el("span", "pid", member.id || ""));
+        card.appendChild(avatar);
+        card.appendChild(label);
+        card.addEventListener("click", function() { showProfile(member); });
+        results.appendChild(card);
+    });
+}
+input.addEventListener("input", render);
+document.getElementById("clear").addEventListener("click", function() {
+    input.value = "";
+    render();
+    input.focus();
+});
+fetch("./data/members.json", {cache: "no-store"}).then(function(response) {
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+}).then(function(data) {
+    if (!data || !Array.isArray(data.records)) throw new Error("Invalid member data format");
+    members = data.records.map(function(member) {
+        member.id = member.source_record_id || member.id || "";
+        member.url = member.source_profile_url || member.url || "";
+        return member;
+    });
+    document.getElementById("memberCount").textContent = members.length.toLocaleString("fa-IR");
+    render();
+}).catch(function(error) {
+    count.textContent = "خطا در دریافت اطلاعات اعضا";
+    results.innerHTML = "";
+    results.appendChild(el("div", "empty", "بارگذاری فهرست اعضا ناموفق بود: " + error.message));
+});
 </script></body></html>
