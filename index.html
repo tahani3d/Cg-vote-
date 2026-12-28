@@ -211,15 +211,15 @@ shell.appendChild(side);shell.appendChild(main);content.appendChild(shell);showT
 }
 
 
+function memberGender(m){
+ var t=String((m&&m.profile_text)||"");
+ var g=String((m&&m.gender)||"").toLowerCase();
+ if(g==="female"||g==="زن"||/خانم/.test(t))return "female";
+ if(g==="male"||g==="مرد"||/آقای|اقای/.test(t))return "male";
+ return "unknown";
+}
 function buildHomeRows(){
  var host=document.getElementById("homeRows");if(!host)return;host.innerHTML="";
- function memberGender(m){
-  var t=String((m&&m.profile_text)||"");
-  var g=String((m&&m.gender)||"").toLowerCase();
-  if(g==="female"||g==="زن"||/خانم/.test(t))return "female";
-  if(g==="male"||g==="مرد"||/آقای|اقای/.test(t))return "male";
-  return "unknown";
- }
  function silhouette(m){
   var box=el("div","member-silhouette "+memberGender(m));
   box.setAttribute("aria-label","تصویر جایگزین عضو");
