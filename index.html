@@ -122,6 +122,29 @@ nav button{cursor:pointer}
 .profile-main>.resume-section,.profile-main>.profile-hero{width:100%;grid-column:auto!important;grid-row:auto!important;margin:0!important}
 .resume-section.hidden{display:none!important}
 @media(max-width:760px){.home-rows{padding:8px 28px 24px!important}.home-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:160px}.home-list.rows-2{--list-height:332px}.home-list.rows-4{--list-height:640px}.profile-main{display:flex!important}.specialty-tabs{max-width:100%}}
+
+/* Prevent overlapping work-history text */
+.project-card{display:grid!important;grid-template-columns:minmax(0,1fr) 92px!important;grid-template-areas:"details year"!important;align-items:center!important;gap:12px!important}
+.project-details{grid-area:details;min-width:0;display:flex;flex-direction:column;gap:6px}
+.project-title{grid-area:auto!important;margin:0!important;line-height:1.9!important;overflow-wrap:anywhere;white-space:normal}
+.project-meta{grid-area:auto!important;display:flex!important;flex-direction:column;gap:3px!important;margin:0!important;min-width:0}
+.meta-cell{white-space:normal;overflow-wrap:anywhere}
+.year{grid-area:year!important;align-self:center;white-space:normal}
+@media(max-width:760px){.project-card{grid-template-columns:minmax(0,1fr) 82px!important;grid-template-areas:"details year"!important}.project-title{font-size:15px!important}.meta-cell{font-size:11px!important}}
+/* Consistent image placeholders for unavailable member photos */
+.member-silhouette,.profile-silhouette{position:relative;display:block;flex:0 0 auto;overflow:hidden;background:linear-gradient(145deg,#243d63,#14243f);border-bottom:1px solid #344d72}
+.member-silhouette{width:100%;height:135px}
+.profile-silhouette{width:100%;height:368px;border-radius:16px;border:1px solid #34496e}
+.silhouette-head{position:absolute;width:27%;height:34%;left:36.5%;top:17%;border-radius:48% 48% 42% 42%;background:#a9bdd8;box-shadow:0 0 0 5px #a9bdd820}
+.silhouette-body{position:absolute;width:72%;height:55%;left:14%;bottom:-12%;border-radius:48% 48% 0 0;background:#8299b8}
+.member-silhouette.female .silhouette-head,.profile-silhouette.female .silhouette-head{width:24%;height:29%;left:38%;top:18%;border-radius:48% 48% 45% 45%}
+.member-silhouette.female:before,.profile-silhouette.female:before{content:"";position:absolute;z-index:2;width:45%;height:57%;left:27.5%;top:12%;border:10px solid #c5d3e6;border-bottom:0;border-radius:48% 48% 15% 15%;pointer-events:none}
+.member-silhouette.female .silhouette-body,.profile-silhouette.female .silhouette-body{width:82%;left:9%;height:52%;border-radius:42% 42% 0 0}
+.member-silhouette.male .silhouette-head,.profile-silhouette.male .silhouette-head{border-radius:48% 48% 38% 38%}
+.member-silhouette.male:before,.profile-silhouette.male:before{content:"";position:absolute;z-index:2;width:30%;height:12%;left:35%;top:15%;border-radius:50% 50% 20% 20%;background:#d1dceb}
+.home-card-photo{width:100%;height:135px;object-fit:cover;display:block}
+.directory-card-photo{width:100%;height:170px;object-fit:cover;display:block}
+@media(max-width:760px){.member-silhouette{height:108px}.profile-silhouette{height:125px}.home-card-photo{height:108px}.directory-card-photo{height:125px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -165,14 +188,14 @@ function projectsFromHistory(lines){var out=[],i=0;lines=Array.isArray(lines)?li
 function readDraft(id){try{return JSON.parse(localStorage.getItem("cgvote_profile_drafts")||"{}")[id]||{};}catch(e){return {};}}
 function showProfile(member){
 var d=readDraft(member.id),name=d.name||member.name||"",specialty=d.specialty||"",intro=d.intro||"",projects=d.projects||projectsFromHistory(member.work_history),content=document.getElementById("profileContent");content.innerHTML="";
-var shell=el("div","profile-shell"),side=el("aside","side-card"),photo=el("img","profile-photo");photo.alt=name;photo.loading="eager";photo.referrerPolicy="no-referrer";photo.dataset.original=member.photo_url||"";photo.dataset.retry="0";if(member.photo_url){photo.src=member.photo_url;}else{photo.style.display="none";}photo.onerror=function(){if(this.dataset.retry==="0"&&this.dataset.original){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(this.dataset.original);return;}this.style.display="none";var fallback=el("div","photo-fallback",name.charAt(0)||"?");side.insertBefore(fallback,si);};side.appendChild(photo);
+var shell=el("div","profile-shell"),side=el("aside","side-card"),photo=el("img","profile-photo");photo.alt=name;photo.loading="eager";photo.referrerPolicy="no-referrer";photo.dataset.original=member.photo_url||"";photo.dataset.retry="0";if(member.photo_url){photo.src=member.photo_url;}else{photo.style.display="none";}photo.onerror=function(){if(this.dataset.retry==="0"&&this.dataset.original){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(this.dataset.original);return;}var fallback=el("div","profile-silhouette "+memberGender(member));fallback.appendChild(el("span","silhouette-head"));fallback.appendChild(el("span","silhouette-body"));if(this.parentNode)this.parentNode.replaceChild(fallback,this);};side.appendChild(photo);if(!member.photo_url){var fallback=el("div","profile-silhouette "+memberGender(member));fallback.appendChild(el("span","silhouette-head"));fallback.appendChild(el("span","silhouette-body"));side.replaceChild(fallback,photo);}
 var si=el("div");si.appendChild(el("div","side-name",name));si.appendChild(el("span","status",member.membership_status||"عضو ثبت‌شده"));si.appendChild(el("div","muted",specialty||"تخصص در حال تکمیل"));side.appendChild(si);
 var sn=el("div","side-nav");[["#resume-intro","معرفی"],["#resume-projects","سوابق و آثار"],["#resume-education","تحصیلات"],["#resume-festivals","جشنواره‌ها"],["#resume-edit","ویرایش رزومه"]].forEach(function(x){var a=el("a","",x[1]);a.href=x[0];sn.appendChild(a);});side.appendChild(sn);
 var main=el("div","profile-main"),hero=el("section","profile-hero");hero.appendChild(el("h2","",name));hero.appendChild(el("div","profile-meta",specialty||"فعال در صنعت انیمیشن"));var src=el("a","source-link","مشاهده صفحه اصلی انجمن ↗");src.href=member.url||"#";src.target="_blank";src.rel="noopener";hero.appendChild(src);main.appendChild(hero);
 function sec(id,title){var x=el("section","resume-section");x.id=id;x.appendChild(el("h3","section-title",title));main.appendChild(x);return x;}
 var introSection=sec("resume-intro","معرفی حرفه‌ای");if(intro){introSection.appendChild(el("div","intro",intro));}else{introSection.classList.add("hidden");}
 var ps=sec("resume-projects","سوابق کاری و پروژه‌ها"),list=el("div","project-list");
-projects.forEach(function(p){var c=el("article","project-card");c.appendChild(el("div","project-title",p.title||"اثر بدون عنوان"));var meta=el("div","project-meta");[["سمت / تخصص",p.role],["تهیه‌کننده",p.producer],["کارگردان",p.director]].forEach(function(x){if(x[1]){var cell=el("div","meta-cell");cell.appendChild(el("b","",x[0]));cell.appendChild(el("span","",x[1]));meta.appendChild(cell);}});c.appendChild(meta);if(p.year)c.appendChild(el("span","year","سال تولید: "+latinDigits(p.year)));list.appendChild(c);});
+projects.forEach(function(p){var c=el("article","project-card"),details=el("div","project-details");details.appendChild(el("div","project-title",p.title||"اثر بدون عنوان"));var meta=el("div","project-meta");[["سمت / تخصص",p.role],["تهیه‌کننده",p.producer],["کارگردان",p.director]].forEach(function(x){if(x[1]){var cell=el("div","meta-cell");cell.appendChild(el("b","",x[0]));cell.appendChild(el("span","",x[1]));meta.appendChild(cell);}});if(meta.childNodes.length)details.appendChild(meta);c.appendChild(details);if(p.year)c.appendChild(el("span","year","سال تولید: "+latinDigits(p.year)));list.appendChild(c);});
 if(!projects.length)ps.classList.add("hidden");else ps.appendChild(list);
 var ed=sec("resume-education","تحصیلات");(member.education||[]).forEach(function(x){ed.appendChild(el("div","plain-item",x));});if(!(member.education||[]).length)ed.classList.add("hidden");var skills=member.skills||member.specialties||[];if(typeof skills==="string")skills=skills.split(/[،,؛;]/).map(function(x){return x.trim();}).filter(Boolean);if(skills.length){var sk=sec("resume-skills","مهارت‌ها");skills.forEach(function(x){sk.appendChild(el("span","skill-pill",x));});}
 var fs=sec("resume-festivals","جشنواره‌ها و افتخارات");(member.festivals||[]).forEach(function(x){fs.appendChild(el("div","plain-item",x));});if(!(member.festivals||[]).length)fs.classList.add("hidden");
@@ -190,19 +213,37 @@ shell.appendChild(side);shell.appendChild(main);content.appendChild(shell);showT
 
 function buildHomeRows(){
  var host=document.getElementById("homeRows");if(!host)return;host.innerHTML="";
+ function memberGender(m){
+  var t=String((m&&m.profile_text)||"");
+  var g=String((m&&m.gender)||"").toLowerCase();
+  if(g==="female"||g==="زن"||/خانم/.test(t))return "female";
+  if(g==="male"||g==="مرد"||/آقای|اقای/.test(t))return "male";
+  return "unknown";
+ }
+ function silhouette(m){
+  var box=el("div","member-silhouette "+memberGender(m));
+  box.setAttribute("aria-label","تصویر جایگزین عضو");
+  box.appendChild(el("span","silhouette-head"));
+  box.appendChild(el("span","silhouette-body"));
+  return box;
+ }
  function makeCard(item){
   var card=el("button","home-card");card.type="button";
   if(item.photo){
-   var im=el("img");im.alt=item.title||"";im.loading="lazy";im.referrerPolicy="no-referrer";im.dataset.original=item.photo;im.dataset.retry="0";im.src=item.photo;
-   im.onerror=function(){if(this.dataset.retry==="0"){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(this.dataset.original);return;}this.style.display="none";};
+   var im=el("img","home-card-photo");im.alt=item.title||"";im.loading="lazy";im.referrerPolicy="no-referrer";im.dataset.original=item.photo;im.dataset.retry="0";im.src=item.photo;
+   im.onerror=function(){
+    if(this.dataset.retry==="0"){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(this.dataset.original);return;}
+    var fallback=silhouette(item.member);if(this.parentNode)this.parentNode.replaceChild(fallback,this);
+   };
    card.appendChild(im);
-  }
+  }else if(item.member){card.appendChild(silhouette(item.member));}
   var body=el("div","home-card-body");body.appendChild(el("strong","",item.title||""));card.appendChild(body);
   if(item.member)card.addEventListener("click",function(){showProfile(item.member);});
   return card;
  }
  function addSection(title,items,visibleRows){
   var section=el("section","home-row"),head=el("div","home-row-head");
+  if(!items.length)return;
   head.appendChild(el("h2","",title));section.appendChild(head);
   var sc=el("div","home-list rows-"+visibleRows);sc.setAttribute("tabindex","0");sc.setAttribute("aria-label",title);
   items.forEach(function(item){sc.appendChild(makeCard(item));});
@@ -240,11 +281,16 @@ function buildHomeRows(){
  var specialtyMap={};
  function memberRoles(m){
   var arr=Array.isArray(m.work_history)?m.work_history:[];
-  var roles=[];
-  for(var i=1;i<arr.length;i+=5){
-   var role=String(arr[i]||"").replace(/\\s*[-–—]\\s*(?:\\d+|یک|دو|سه|چهار|پنج).*$/,"").trim();
-   if(role&&role!=="-")roles.push(role);
-  }
+  var roles=[],seen={};
+  arr.forEach(function(value){
+   var raw=String(value||"").trim();
+   var parts=raw.split(/\\s+[-–—]\\s+/);
+   if(parts.length<2)return;
+   var role=parts[0].trim();
+   if(!role||role==="-"||/^\\d+$/.test(role))return;
+   var key=normalize(role);
+   if(key&&!seen[key]){seen[key]=true;roles.push(role);}
+  });
   return roles;
  }
  members.forEach(function(m){memberRoles(m).forEach(function(role){var key=normalize(role);if(key&&!specialtyMap[key])specialtyMap[key]=role;});});
@@ -296,7 +342,7 @@ function renderDirectory(){
  if(!items.length){host.appendChild(el("div","empty","موردی مطابق جست‌وجو پیدا نشد."));return;}
  items.slice(0,120).forEach(function(item){
   var card=el("button","directory-card");card.type="button";
-  if(item.photo){var im=el("img");im.alt=item.title;im.loading="lazy";im.referrerPolicy="no-referrer";im.src=item.photo;im.onerror=function(){if(this.dataset.retry!=="1"){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(item.photo);return;}this.style.display="none";};card.appendChild(im);}
+  if(item.photo){var im=el("img","directory-card-photo");im.alt=item.title;im.loading="lazy";im.referrerPolicy="no-referrer";im.dataset.retry="0";im.src=item.photo;im.onerror=function(){if(this.dataset.retry!=="1"){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(item.photo);return;}var fallback=el("div","member-silhouette "+memberGender(item.member));fallback.appendChild(el("span","silhouette-head"));fallback.appendChild(el("span","silhouette-body"));if(this.parentNode)this.parentNode.replaceChild(fallback,this);};card.appendChild(im);}else if(item.member){var fallback=el("div","member-silhouette "+memberGender(item.member));fallback.appendChild(el("span","silhouette-head"));fallback.appendChild(el("span","silhouette-body"));card.appendChild(fallback);}
   var body=el("div","directory-card-body");body.appendChild(el("strong","",item.title));body.appendChild(el("small","",item.sub+(item.year?" · "+item.year:"")));card.appendChild(body);
   card.addEventListener("click",function(){showProfile(item.member);});host.appendChild(card);
  });
