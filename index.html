@@ -145,6 +145,44 @@ nav button{cursor:pointer}
 .home-card-photo{width:100%;height:135px;object-fit:cover;display:block}
 .directory-card-photo{width:100%;height:170px;object-fit:cover;display:block}
 @media(max-width:760px){.member-silhouette{height:108px}.profile-silhouette{height:125px}.home-card-photo{height:108px}.directory-card-photo{height:125px}}
+
+/* Prevent resume project text collisions and collapse empty sections */
+.project-card{display:flex!important;flex-direction:row;align-items:center;gap:14px;min-width:0;line-height:1.75;padding:14px}
+.project-details{display:flex;flex:1 1 auto;flex-direction:column;gap:7px;min-width:0;grid-area:auto}
+.project-title{display:block;position:static;grid-area:auto;margin:0;font-size:16px;line-height:1.8;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.project-meta{display:flex;position:static;grid-area:auto;flex-wrap:wrap;gap:4px 14px;margin:0;min-width:0}
+.meta-cell{display:block;position:static;white-space:normal;overflow-wrap:anywhere;line-height:1.8}
+.year{position:static;grid-area:auto;flex:0 0 74px;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:64px;white-space:nowrap}
+.resume-section.hidden{display:none!important}
+.profile-main{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0}
+.profile-main>.profile-hero,.profile-main>.resume-section{width:100%;margin:0!important;min-height:0}
+.member-silhouette,.profile-silhouette{position:relative;display:block;width:100%;height:100%;min-height:120px;overflow:hidden;background:linear-gradient(145deg,#263c60,#15233c)}
+.member-silhouette .silhouette-head,.profile-silhouette .silhouette-head{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:34%;height:38%;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#aebbd0,#657995);box-shadow:0 4px 10px #07132688}
+.member-silhouette .silhouette-body,.profile-silhouette .silhouette-body{position:absolute;left:50%;bottom:-22%;transform:translateX(-50%);width:76%;height:60%;border-radius:48% 48% 10% 10%;background:linear-gradient(145deg,#91a4bf,#425a7e)}
+.member-silhouette.female .silhouette-head,.profile-silhouette.female .silhouette-head{border-radius:46% 46% 42% 42%;width:35%;height:34%;top:18%}
+.member-silhouette.female .silhouette-head:before,.profile-silhouette.female .silhouette-head:before{content:"";position:absolute;left:-18%;top:-12%;width:136%;height:120%;border-radius:48% 48% 35% 35%;background:#293a56;z-index:-1}
+.member-silhouette.female .silhouette-body,.profile-silhouette.female .silhouette-body{width:84%;height:63%;border-radius:38% 38% 0 0;background:linear-gradient(145deg,#9aaac3,#526b8f)}
+.member-silhouette.unknown .silhouette-head,.profile-silhouette.unknown .silhouette-head{background:#8999b0}
+.home-row:empty,.home-list:empty{display:none!important}
+.home-row{height:auto;min-height:0;margin:0!important}
+.home-rows{display:flex!important;flex-direction:column;gap:clamp(16px,2vw,28px)!important;padding:20px clamp(32px,6vw,80px) 36px!important}
+.home-row-head{margin:0 0 10px!important;padding:0 4px 8px!important}
+.home-list{height:auto!important;min-height:0!important;max-height:var(--list-height,205px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.home-list.rows-1{--list-height:205px}.home-list.rows-2{--list-height:395px}.home-list.rows-4{--list-height:775px}
+.home-card{min-height:0!important;height:190px!important}
+.home-card-photo,.home-card>.member-silhouette{display:block;width:100%;height:142px;min-height:142px;object-fit:cover}
+.home-card>.member-silhouette{flex:0 0 142px}
+@media(max-width:760px){
+ .home-rows{padding:16px 28px 28px!important}
+ .project-card{display:flex!important;gap:9px;padding:10px}
+ .project-title{font-size:14px;line-height:1.75}
+ .project-meta{display:flex;flex-direction:column;gap:2px}
+ .year{flex-basis:58px;font-size:14px;min-height:58px}
+ .home-list.rows-1{--list-height:170px}.home-list.rows-2{--list-height:330px}.home-list.rows-4{--list-height:650px}
+ .home-card{height:160px!important}
+ .home-card-photo,.home-card>.member-silhouette{height:112px;min-height:112px}
+ .home-card>.member-silhouette{flex-basis:112px}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -184,7 +222,25 @@ var results = document.getElementById("results");
 var count = document.getElementById("resultCount");
 
 function latinDigits(v){var m={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};return String(v||"").replace(/[۰-۹٠-٩]/g,function(c){return m[c]||c;});}
-function projectsFromHistory(lines){var out=[],i=0;lines=Array.isArray(lines)?lines:[];while(i<lines.length){var p={title:lines[i]||"",role:lines[i+1]||"",producer:"",director:"",year:""};i+=2;var credits=[];while(i<lines.length&&credits.length<2&&!/^(13|14|20)[۰-۹٠-٩0-9]{2}$/.test(String(lines[i]).trim())){credits.push(lines[i]||"");i++;}if(credits.length)p.producer=credits[0];if(credits.length>1)p.director=credits[1];if(i<lines.length&&/^(13|14|20)[۰-۹٠-٩0-9]{2}$/.test(String(lines[i]).trim())){p.year=latinDigits(lines[i]);i++;}out.push(p);}return out;}
+function projectsFromHistory(lines){
+ var out=[],i=0;lines=Array.isArray(lines)?lines:[];
+ while(i<lines.length){
+  var title=String(lines[i]||"").trim();
+  if(!title){i++;continue;}
+  var role=String(lines[i+1]||"").trim(),producer="",director="",year="";
+  var next=i+2,limit=Math.min(lines.length,i+5),values=[];
+  while(next<limit){
+   var value=String(lines[next]||"").trim();
+   if(/^(13|14|19|20)[۰-۹٠-٩0-9]{2}(?:\s*[-–]\s*[۰-۹٠-٩0-9]{2,4})?$/.test(value)){year=latinDigits(value);next++;break;}
+   values.push(value);next++;
+  }
+  if(values.length>0)producer=values[0];
+  if(values.length>1)director=values[1];
+  out.push({title:title,role:role,producer:producer,director:director,year:year});
+  i=Math.max(next,i+2);
+ }
+ return out;
+}
 function readDraft(id){try{return JSON.parse(localStorage.getItem("cgvote_profile_drafts")||"{}")[id]||{};}catch(e){return {};}}
 function showProfile(member){
 var d=readDraft(member.id),name=d.name||member.name||"",specialty=d.specialty||"",intro=d.intro||"",projects=d.projects||projectsFromHistory(member.work_history),content=document.getElementById("profileContent");content.innerHTML="";
@@ -212,10 +268,11 @@ shell.appendChild(side);shell.appendChild(main);content.appendChild(shell);showT
 
 
 function memberGender(m){
- var t=String((m&&m.profile_text)||"");
- var g=String((m&&m.gender)||"").toLowerCase();
- if(g==="female"||g==="زن"||/خانم/.test(t))return "female";
- if(g==="male"||g==="مرد"||/آقای|اقای/.test(t))return "male";
+ var name=String((m&&m.name)||"").replace(/\s+/g," ").trim().split(" ")[0];
+ var female=["ریحانه","ندا","فائزه","نرگس","هدی","شقایق","فاطمه","زهرا","مریم","الهام","سمیه","سارا","نگار","مهسا","مونا","آزاده","بهاره","نازنین","لیلا","محدثه","پریسا","آتنا","آرزو","فرزانه","مژگان","آیدا","یگانه","ترانه","شبنم","رویا","سپیده","مینا","نیلوفر","غزل","حدیث","عاطفه","پگاه","الناز","سمیرا","معصومه","طاهره","مهناز","آناهیتا","پروانه","فرشته","مرضیه","سحر","آسیه","محدثه","ریحانه"];
+ var male=["محمد","علی","حامد","شهرام","احسان","حمیدرضا","احمد","مهدی","حسین","رضا","امیر","مجید","آرش","سعید","فرهاد","بهرام","محسن","مصطفی","مجتبی","وحید","یاسر","پویا","نیما","سامان","کیوان","کامران","داریوش","کوروش","ابراهیم","شهاب","فرشید","بهنود","ناصر","جواد","مرتضی","مسعود","بابک","میلاد","آرمین","سیاوش","بنیامین","عرفان","امیرحسین","محمدامین","محمدرضا","محمدعلی","علیرضا","مهران","کیارش","مانی","نوید","پیمان","داوود","رسول","یوسف","سجاد","ایمان","حسن","علی‌رضا"];
+ if(female.indexOf(name)>=0)return "female";
+ if(male.indexOf(name)>=0)return "male";
  return "unknown";
 }
 function buildHomeRows(){
