@@ -281,16 +281,20 @@ function buildHomeRows(){
  var specialtyMap={};
  function memberRoles(m){
   var arr=Array.isArray(m.work_history)?m.work_history:[];
-  var roles=[],seen={};
-  arr.forEach(function(value){
-   var raw=String(value||"").trim();
-   var parts=raw.split(/\\s+[-–—]\\s+/);
-   if(parts.length<2)return;
-   var role=parts[0].trim();
-   if(!role||role==="-"||/^\\d+$/.test(role))return;
-   var key=normalize(role);
-   if(key&&!seen[key]){seen[key]=true;roles.push(role);}
-  });
+  var roles=[],seen={},i=0;
+  while(i<arr.length){
+   var raw=String(arr[i+1]||"").trim();
+   var role=raw.split(/\\s+[-–—]\\s+/)[0].trim();
+   if(role&&role!=="-"&&!/^\\d+$/.test(role)){
+    var key=normalize(role);
+    if(key&&!seen[key]){seen[key]=true;roles.push(role);}
+   }
+   var yearIndex=-1;
+   for(var j=i+2;j<Math.min(arr.length,i+6);j++){
+    if(/(?:13|14|19|20)[۰-۹0-9]{2}/.test(String(arr[j]||""))){yearIndex=j;break;}
+   }
+   i=yearIndex>=0?yearIndex+1:Math.min(arr.length,i+5);
+  }
   return roles;
  }
  members.forEach(function(m){memberRoles(m).forEach(function(role){var key=normalize(role);if(key&&!specialtyMap[key])specialtyMap[key]=role;});});
