@@ -11,8 +11,8 @@
 <div class="searchbox"><input id="search" type="search" autocomplete="off" placeholder="نام یا بخشی از نام را وارد کنید..." aria-label="جست‌وجوی نام اعضا"><button id="clear">پاک کردن</button></div>
 <div class="result-head"><span id="resultCount">در حال بارگذاری فهرست کامل...</span><span>مرتب‌سازی: تطابق نزدیک‌تر</span></div><div id="results" class="results"><div class="empty">در حال دریافت فهرست اعضا...</div></div></section></section>
 <section id="profile" class="panel hidden"><h2>پروفایل حرفه‌ای</h2><div id="profileContent" class="muted">برای مشاهده پروفایل، یک عضو را از نتایج جست‌وجو انتخاب کنید.</div></section>
-<section id="import" class="panel hidden"><h2>مرکز واردسازی</h2><div class="grid"><div class="tile"><b>شخص</b><p class="muted">ثبت و تکمیل پروفایل فردی</p></div><div class="tile"><b>شرکت</b><p class="muted">ثبت اطلاعات سازمان و نماینده مجاز</p></div><div class="tile"><b>پروژه</b><p class="muted">ثبت پروژه و عوامل آن</p></div></div><p class="muted">اطلاعات واردشده پیش از انتشار نیازمند بررسی و تأیید مدیر سامانه است.</p></section>
-<section id="vote" class="panel hidden"><h2>امتیازدهی</h2><div class="grid"><div class="tile"><b>شخص</b><p class="muted">ارزیابی حرفه‌ای افراد</p></div><div class="tile"><b>پروژه</b><p class="muted">ارزیابی پروژه‌های ثبت‌شده</p></div><div class="tile"><b>شرکت</b><p class="muted">ارزیابی سازمان‌ها</p></div></div><p class="muted">ثبت رأی تا پیاده‌سازی احراز هویت و زیرساخت رأی‌گیری فعال نیست.</p></section>
+<section id="import" class="panel hidden"><h2>مرکز واردسازی</h2><p class="muted">نوع اطلاعاتی را که می‌خواهید ثبت کنید انتخاب کنید. اطلاعات فعلاً به‌صورت پیش‌نویس در همین مرورگر نگهداری می‌شود.</p><div class="grid"><button type="button" class="tile import-choice" data-kind="person"><b>＋ ثبت شخص</b><p class="muted">ایجاد پیش‌نویس پروفایل فردی</p></button><button type="button" class="tile import-choice" data-kind="company"><b>＋ ثبت شرکت</b><p class="muted">ثبت اطلاعات اولیه سازمان</p></button><button type="button" class="tile import-choice" data-kind="project"><b>＋ ثبت پروژه</b><p class="muted">ثبت اثر و عوامل تولید</p></button></div><div id="importFormHost"></div><div id="importNotice" class="note hidden" role="status" aria-live="polite"></div><p class="muted">اطلاعات واردشده تا زمان ایجاد سامانه حساب کاربری و بررسی مدیر، عمومی نمی‌شوند.</p></section>
+<section id="vote" class="panel hidden"><h2>امتیازدهی</h2><p class="muted">دسته هدف ارزیابی را انتخاب کنید. در این نسخه امکان ثبت رأی وجود ندارد؛ چون احراز هویت رأی‌دهنده و پایگاه داده رأی‌گیری هنوز راه‌اندازی نشده است.</p><div class="grid"><button type="button" class="tile vote-choice" data-kind="person"><b>ارزیابی شخص</b><p class="muted">مشاهده و انتخاب عضو برای ارزیابی</p></button><button type="button" class="tile vote-choice" data-kind="project"><b>ارزیابی پروژه</b><p class="muted">بخش پروژه‌ها پس از تکمیل بانک پروژه‌ها فعال می‌شود</p></button><button type="button" class="tile vote-choice" data-kind="company"><b>ارزیابی شرکت</b><p class="muted">بخش شرکت‌ها پس از تکمیل بانک شرکت‌ها فعال می‌شود</p></button></div><div id="voteNotice" class="note hidden" role="status" aria-live="polite"></div><div id="votePersonSearch" class="hidden"><label class="field">جست‌وجوی شخص برای مشاهده پروفایل<input id="votePersonInput" type="search" placeholder="نام عضو را وارد کنید"></label><div id="votePersonResults" class="results"></div></div></section>
 <footer class="footer">CG VOTE · داده‌های اعضا از فهرست عمومی انجمن صنفی فیلم‌سازان انیمیشن ایران · اطلاعات منبع به‌معنی احراز هویت در CG Vote نیست.</footer></main>
 <script>
 var members = [];
@@ -124,6 +124,30 @@ function render() {
         results.appendChild(card);
     });
 }
+
+function showImportForm(kind) {
+    var host=document.getElementById("importFormHost");
+    var notice=document.getElementById("importNotice");
+    host.innerHTML=""; notice.classList.add("hidden");
+    var titles={person:"ثبت شخص جدید",company:"ثبت شرکت جدید",project:"ثبت پروژه جدید"};
+    var fields={person:[["نام و نام خانوادگی","name"],["تخصص","specialty"],["لینک منبع یا نمونه‌کار","url"],["معرفی","description"]],company:[["نام شرکت","name"],["حوزه فعالیت","field"],["وب‌سایت","url"],["معرفی شرکت","description"]],project:[["عنوان اثر","name"],["سال تولید","year"],["تهیه‌کننده","producer"],["کارگردان","director"],["لینک منبع","url"],["توضیحات","description"]]};
+    var box=el("section","resume-section"); box.appendChild(el("h3","section-title",titles[kind]));
+    var form=el("form",""),grid=el("div","form-grid");
+    fields[kind].forEach(function(item){var wrap=el("label","field"+(item[1]==="description"?" full":""));wrap.appendChild(el("span","",item[0]));var control=el(item[1]==="description"?"textarea":"input");control.name=item[1];control.required=item[1]==="name";wrap.appendChild(control);grid.appendChild(wrap);});
+    form.appendChild(grid);var actions=el("div","form-actions"),save=el("button","primary","ذخیره پیش‌نویس");save.type="submit";actions.appendChild(save);var cancel=el("button","","بستن فرم");cancel.type="button";cancel.addEventListener("click",function(){host.innerHTML="";});actions.appendChild(cancel);form.appendChild(actions);
+    form.addEventListener("submit",function(ev){ev.preventDefault();var fd=new FormData(form),record={kind:kind,created_at:new Date().toISOString(),data:{}};fields[kind].forEach(function(item){record.data[item[1]]=String(fd.get(item[1])||"").trim();});var all=[];try{all=JSON.parse(localStorage.getItem("cgvote_import_drafts")||"[]");}catch(e){}all.push(record);localStorage.setItem("cgvote_import_drafts",JSON.stringify(all));host.innerHTML="";notice.textContent="پیش‌نویس با موفقیت در همین مرورگر ذخیره شد. برای انتشار عمومی باید پس از راه‌اندازی سرور بررسی شود.";notice.classList.remove("hidden");});
+    box.appendChild(form);host.appendChild(box);
+}
+document.querySelectorAll(".import-choice").forEach(function(button){button.addEventListener("click",function(){showImportForm(button.getAttribute("data-kind"));});});
+document.querySelectorAll(".vote-choice").forEach(function(button){button.addEventListener("click",function(){
+    var kind=button.getAttribute("data-kind"),notice=document.getElementById("voteNotice"),search=document.getElementById("votePersonSearch");
+    notice.classList.remove("hidden");search.classList.add("hidden");
+    if(kind==="person"){notice.textContent="برای ارزیابی شخص، ابتدا عضو را جست‌وجو و پروفایلش را باز کنید. ثبت امتیاز تا فعال‌شدن احراز هویت و پایگاه داده غیرفعال است.";search.classList.remove("hidden");}
+    else if(kind==="project"){notice.textContent="بانک پروژه‌ها و صفحه اختصاصی آثار هنوز تکمیل نشده است؛ این بخش پس از ورود و تأیید پروژه‌ها فعال می‌شود.";}
+    else{notice.textContent="بانک شرکت‌ها و پروفایل سازمانی هنوز تکمیل نشده است؛ این بخش پس از ثبت و تأیید شرکت‌ها فعال می‌شود.";}
+});});
+var voteInput=document.getElementById("votePersonInput");
+if(voteInput){voteInput.addEventListener("input",function(){var q=normalize(voteInput.value),host=document.getElementById("votePersonResults");host.innerHTML="";if(!q)return;members.filter(function(m){return normalize(m.name).indexOf(q)>=0;}).slice(0,20).forEach(function(m){var b=el("button","person",m.name);b.type="button";b.addEventListener("click",function(){showProfile(m);});host.appendChild(b);});});}
 input.addEventListener("input", render);
 document.getElementById("clear").addEventListener("click", function() {
     input.value = "";
