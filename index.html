@@ -192,6 +192,40 @@ nav button{cursor:pointer}
 .home-card-photo+.member-silhouette{display:none!important}
 .home-row:has(.home-list:empty){display:none!important}
 @media(max-width:760px){.home-card-photo,.home-card>.member-silhouette{flex-basis:112px;height:112px;min-height:0}.home-card-body{min-height:38px}}
+
+/* Prevent profile and image cards from colliding at all viewport sizes */
+.profile-shell{display:grid!important;grid-template-columns:minmax(210px,250px) minmax(0,1fr)!important;align-items:start!important;gap:18px!important;width:100%;min-width:0}
+.profile-shell>*{position:relative;float:none;clear:both;min-width:0;max-width:100%;box-sizing:border-box}
+.side-card{position:relative!important;top:auto!important;width:100%;min-width:0;align-self:start;z-index:0}
+.profile-main{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%;min-width:0;max-width:100%;overflow:hidden}
+.profile-main>.profile-hero,.profile-main>.resume-section{display:block;position:relative;float:none;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0!important;clear:both}
+.profile-photo,.profile-silhouette{display:block!important;position:relative!important;float:none!important;width:100%!important;max-width:100%;height:235px!important;object-fit:cover;object-position:center 25%;margin:0 0 12px!important;z-index:0}
+.profile-silhouette{height:235px!important}
+.project-list{display:flex!important;flex-direction:column!important;gap:12px}
+.project-card{display:flex!important;position:relative!important;float:none!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%;min-width:0;box-sizing:border-box;clear:both}
+.project-details{position:relative!important;float:none!important;flex:1 1 auto;min-width:0;max-width:100%}
+.project-title,.project-meta,.meta-cell,.year{position:static!important;float:none!important;transform:none!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+.home-card{display:flex!important;position:relative!important;flex-direction:column!important;isolation:isolate;min-width:0;overflow:hidden}
+.home-card-photo{display:block!important;position:relative!important;inset:auto!important;flex:0 0 135px!important;width:100%!important;height:135px!important;min-height:0!important;max-height:135px!important;object-fit:cover!important;object-position:center 25%!important;transform:none!important;z-index:1}
+.home-card>.member-silhouette{display:block!important;position:relative!important;inset:auto!important;flex:0 0 135px!important;width:100%!important;height:135px!important;min-height:0!important;max-height:135px!important;transform:none!important;z-index:1}
+.home-card-body{position:relative!important;z-index:2;flex:1 0 auto;min-width:0}
+.directory-card{display:flex!important;position:relative!important;flex-direction:column!important;min-width:0;overflow:hidden}
+.directory-card-photo{display:block!important;position:relative!important;inset:auto!important;flex:0 0 170px!important;width:100%!important;height:170px!important;max-height:170px!important;object-fit:cover!important;transform:none!important}
+.directory-card>.member-silhouette{flex:0 0 170px!important;width:100%!important;height:170px!important;max-height:170px!important}
+.directory-card-body{position:relative!important;z-index:2}
+@media(max-width:760px){
+ .profile-shell{display:flex!important;flex-direction:column!important;gap:14px!important;width:100%}
+ .side-card{position:relative!important;top:auto!important;width:100%!important}
+ .profile-main{display:flex!important;width:100%!important;gap:12px!important;overflow:visible}
+ .profile-photo,.profile-silhouette{height:220px!important}
+ .resume-section{padding:14px!important}
+ .project-card{gap:8px!important;padding:10px!important}
+ .project-details{flex:1 1 0}
+ .project-meta{display:flex!important;flex-direction:column!important}
+ .year{flex:0 0 68px!important;align-self:stretch!important;display:flex!important;align-items:center;justify-content:center;text-align:center}
+ .home-card-photo,.home-card>.member-silhouette{flex-basis:112px!important;height:112px!important;max-height:112px!important}
+ .directory-card-photo,.directory-card>.member-silhouette{flex-basis:125px!important;height:125px!important;max-height:125px!important}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -355,31 +389,68 @@ function addSection(title,items,visibleRows){
  members.forEach(function(m){if(!used[m.id])ordered.push(m);});
 
  var specialtyMap={};
+ var jobTaxonomy=[
+  {label:"انیماتور",keys:["انیماتور","animator","animation artist"]},
+  {label:"مدلساز سه‌بعدی",keys:["مدلساز","مدل ساز","مدل‌ساز","مدلینگ","modeler","modeller","3d model"]},
+  {label:"طراح شخصیت",keys:["طراح شخصیت","character design"]},
+  {label:"طراح کانسپت",keys:["کانسپت","concept artist"]},
+  {label:"طراح استوری‌بورد",keys:["استوری بورد","استوری‌بورد","storyboard"]},
+  {label:"طراح بک‌گراند و فضا",keys:["بک گراند","بک‌گراند","پس زمینه","پس‌زمینه","background artist","environment artist"]},
+  {label:"ریگر",keys:["ریگ","ریگر","rigger","rigging"]},
+  {label:"تکسچر آرتیست",keys:["تکسچر","texture artist","texturing"]},
+  {label:"شیدینگ و متریال",keys:["شیدر","شیدینگ","متریال","look development","shading"]},
+  {label:"لایت و رندر",keys:["لایت","نورپرداز","نورپردازی","رندر","lighting artist","render artist"]},
+  {label:"طراح میانی و کلین‌آپ",keys:["طراح میانی","طراح کلین","کلین آپ","کلین‌آپ","clean up","inbetween"]},
+  {label:"طراح لی‌اوت",keys:["لی اوت","لی‌اوت","layout artist","layout"]},
+  {label:"جلوه‌های ویژه و FX",keys:["جلوه ویژه","جلوه‌های ویژه","افکت","ویژوال افکت","fx artist","effects artist","vfx"]},
+  {label:"شبیه‌سازی و سیمولیت",keys:["سیمولیت","شبیه سازی","شبیه‌سازی","simulation","simulator"]},
+  {label:"کامپوزیتور",keys:["کامپوزیت","compositor","compositing"]},
+  {label:"موشن‌گرافیک",keys:["موشن","motion graphic","motion designer"]},
+  {label:"کارگردان",keys:["کارگردان","director"]},
+  {label:"نویسنده و فیلمنامه‌نویس",keys:["نویسنده","فیلمنامه","سناریو","نویسندگی","writer","screenwriter"]},
+  {label:"طراح داستان و روایت",keys:["داستان پرداز","داستان‌پرداز","طراح روایت","story artist","narrative designer"]},
+  {label:"مدیر هنری",keys:["مدیر هنری","آرت دایرکتور","art director"]},
+  {label:"تهیه‌کننده",keys:["تهیه کننده","تهیه‌کننده","producer"]},
+  {label:"مدیر تولید",keys:["مدیر تولید","مدیریت تولید","production manager"]},
+  {label:"دستیار و هماهنگ‌کننده تولید",keys:["دستیار تولید","هماهنگ کننده تولید","هماهنگ‌کننده تولید","production coordinator"]},
+  {label:"تدوینگر",keys:["تدوین","تدوینگر","editor","editing"]},
+  {label:"صداگذار و طراح صدا",keys:["صداگذار","طراح صدا","صدابردار","صداگذاری","sound designer","sound editor"]},
+  {label:"موسیقی و آهنگساز",keys:["آهنگساز","موسیقی","composer","music"]},
+  {label:"مدیر دوبلاژ و گوینده",keys:["دوبلاژ","گوینده","صداپیشه","voice actor","voice artist"]},
+  {label:"فیلمبردار و تصویربردار",keys:["فیلمبردار","فیلم‌بردار","تصویربردار","cinematographer","camera operator"]},
+  {label:"طراح صحنه و دکور",keys:["طراح صحنه","دکور","ساخت آکسسوار","set designer","scenic"]},
+  {label:"طراح لباس و گریم",keys:["طراح لباس","گریم","costume","makeup"]},
+  {label:"طراح بازی",keys:["طراح بازی","game designer","gameplay designer"]},
+  {label:"طراح مرحله و لول",keys:["لول دیزاینر","طراح مرحله","level designer","mission designer"]},
+  {label:"برنامه‌نویس بازی",keys:["برنامه نویس بازی","برنامه‌نویس بازی","gameplay programmer","game programmer"]},
+  {label:"آرتیست فنی و TD",keys:["آرتیست فنی","technical artist","technical director","تی دی","td"]},
+  {label:"طراح رابط و تجربه کاربر",keys:["ui","ux","رابط کاربری","تجربه کاربری"]},
+  {label:"تست و کنترل کیفیت",keys:["تست بازی","کنترل کیفیت","quality assurance","qa tester"]},
+  {label:"موشن‌کپچر",keys:["موشن کپچر","موشن‌کپچر","motion capture","mocap"]},
+  {label:"مدیر پروژه",keys:["مدیر پروژه","project manager"]}
+ ];
  function memberRoles(m){
-  var arr=Array.isArray(m.work_history)?m.work_history:[],roles=[],seen={},i=0;
-  function cleanRole(value){
-   var role=String(value||"").replace(/\s+/g," ").trim();
-   role=role.split(/\s+[-–—]\s+/)[0].trim();
-   role=role.replace(/\s*(?:\d+|[۰-۹٠-٩]+)\s*(?:سال|ماه|هفته|روز|دقیقه|ساعت).*$/,"").trim();
-   if(!role||role==="-"||/^\d/.test(role)||role.length>55)return "";
-   if(/(?:سال|ماه|هفته|روز|دقیقه|ساعت)\s*$/.test(role))return "";
-   return role;
-  }
+  var arr=Array.isArray(m.work_history)?m.work_history:[],found={},i=0;
   while(i<arr.length){
-   var title=String(arr[i]||"").trim();
-   if(!title){i++;continue;}
-   var role=cleanRole(arr[i+1]);
+   var raw=String(arr[i+1]||"").replace(/\s+/g," ").trim();
+   var role=raw.split(/\s+-\s+/)[0].trim();
+   var normalized=normalize(role);
+   if(normalized){
+    jobTaxonomy.forEach(function(job){
+     if(found[job.label])return;
+     var hit=job.keys.some(function(key){return normalized.indexOf(normalize(key))>=0;});
+     if(hit)found[job.label]=true;
+    });
+   }
    var yearIndex=-1;
    for(var j=i+2;j<Math.min(arr.length,i+7);j++){
     if(/^(?:13|14|19|20)[۰-۹٠-٩0-9]{2}$/.test(String(arr[j]||"").trim())){yearIndex=j;break;}
    }
-   if(role){var key=normalize(role);if(key&&!seen[key]){seen[key]=true;roles.push(role);}}
-   if(yearIndex>=0)i=yearIndex+1;
-   else i+=3;
+   i=yearIndex>=0?yearIndex+1:i+5;
   }
-  return roles;
+  return jobTaxonomy.filter(function(job){return !!found[job.label];}).map(function(job){return job.label;});
  }
- members.forEach(function(m){memberRoles(m).forEach(function(role){var key=normalize(role);if(key&&!specialtyMap[key])specialtyMap[key]=role;});});
+ jobTaxonomy.forEach(function(job){specialtyMap[normalize(job.label)]=job.label;});
  var memberSection=el("section","home-row"),memberHead=el("div","home-row-head");
  memberHead.appendChild(el("h2","", "اعضا"));memberSection.appendChild(memberHead);
  var specialtyBar=el("div","specialty-tabs"),allBtn=el("button","specialty-tab active","همه تخصص‌ها");
