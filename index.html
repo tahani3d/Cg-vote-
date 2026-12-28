@@ -226,6 +226,42 @@ nav button{cursor:pointer}
  .home-card-photo,.home-card>.member-silhouette{flex-basis:112px!important;height:112px!important;max-height:112px!important}
  .directory-card-photo,.directory-card>.member-silhouette{flex-basis:125px!important;height:125px!important;max-height:125px!important}
 }
+
+/* Hard reset profile layout to prevent overlapping elements */
+#profileContent{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+#profileContent .profile-shell{display:grid!important;grid-template-columns:minmax(190px,250px) minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:start!important;gap:18px!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;overflow:visible!important}
+#profileContent .profile-shell>*{box-sizing:border-box!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;min-width:0!important;max-width:100%!important;height:auto!important}
+#profileContent .side-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;position:relative!important;top:auto!important;width:100%!important;padding:14px!important;overflow:hidden!important}
+#profileContent .profile-photo,#profileContent .profile-silhouette{display:block!important;position:relative!important;inset:auto!important;float:none!important;flex:none!important;width:100%!important;max-width:100%!important;height:260px!important;min-height:0!important;max-height:260px!important;object-fit:cover!important;object-position:center 25%!important;margin:0!important;transform:none!important}
+#profileContent .side-card>div{display:block!important;position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;height:auto!important;overflow-wrap:anywhere!important}
+#profileContent .side-nav{display:grid!important;grid-template-columns:1fr!important;position:relative!important;width:100%!important;min-width:0!important;gap:7px!important}
+#profileContent .profile-main{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;position:relative!important;inset:auto!important;float:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;overflow:visible!important;gap:12px!important}
+#profileContent .profile-hero,#profileContent .resume-section{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;margin:0!important;overflow:visible!important}
+#profileContent .project-list{display:flex!important;flex-direction:column!important;position:relative!important;width:100%!important;min-width:0!important;gap:10px!important}
+#profileContent .project-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"details year"!important;align-items:center!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;gap:12px!important;overflow:hidden!important}
+#profileContent .project-details{grid-area:details!important;display:flex!important;flex-direction:column!important;position:relative!important;inset:auto!important;float:none!important;transform:none!important;min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important;gap:8px!important}
+#profileContent .project-title,#profileContent .project-meta,#profileContent .meta-cell,#profileContent .year{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:none!important;transform:none!important;width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.9!important}
+#profileContent .project-meta{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+#profileContent .meta-cell{flex:1 1 180px!important}
+#profileContent .year{grid-area:year!important;align-self:center!important;min-width:72px!important;text-align:center!important;white-space:nowrap!important}
+#profileContent .form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important}
+#profileContent .form-grid>*{min-width:0!important;max-width:100%!important}
+#profileContent input,#profileContent textarea{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important}
+@media(max-width:760px){
+ #profileContent .profile-shell{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ #profileContent .side-card{display:grid!important;grid-template-columns:minmax(0,115px) minmax(0,1fr)!important;grid-template-areas:"photo info" "nav nav"!important;align-items:start!important;gap:10px!important}
+ #profileContent .profile-photo,#profileContent .profile-silhouette{grid-area:photo!important;width:100%!important;height:145px!important;max-height:145px!important}
+ #profileContent .side-card>div:not(.side-nav){grid-area:info!important}
+ #profileContent .side-nav{grid-area:nav!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #profileContent .profile-main{width:100%!important}
+ #profileContent .profile-hero,#profileContent .resume-section{padding:13px!important}
+ #profileContent .project-card{grid-template-columns:minmax(0,1fr) 62px!important;gap:7px!important;padding:10px!important}
+ #profileContent .project-title{font-size:15px!important;line-height:1.8!important}
+ #profileContent .project-meta{display:flex!important;flex-direction:column!important;gap:5px!important}
+ #profileContent .meta-cell{flex:1 1 auto!important;width:100%!important;box-sizing:border-box!important}
+ #profileContent .year{min-width:0!important;padding:5px 4px!important;font-size:12px!important;white-space:normal!important}
+ #profileContent .form-grid{grid-template-columns:minmax(0,1fr)!important}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
