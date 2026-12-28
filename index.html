@@ -92,6 +92,21 @@ nav button{cursor:pointer}
 @media(max-width:650px){.home-rows{padding:16px 14px 28px;gap:22px}.home-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px;gap:9px}.home-list.rows-1{max-height:175px}.home-list.rows-2{max-height:335px}.home-list.rows-4{max-height:655px}.home-card{height:160px}.home-card img{height:112px}.home-card strong{font-size:12px}}
 /* Hide unframed empty-data messages in resume */
 .resume-section .muted,.resume-section .empty{display:none!important}
+
+.home-rows{padding:8px 34px 24px;max-width:1600px;margin:0 auto}
+.home-row{margin:22px 0 30px;min-width:0}
+.home-row-head{padding:0 4px 10px;border-bottom:1px solid #2c4165;margin-bottom:13px}
+.home-row-head h2{font-size:23px;font-weight:800;color:#f4f7ff;margin:0}
+.home-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,190px);grid-template-rows:repeat(var(--visible-rows,1),minmax(0,1fr));gap:12px;overflow-y:auto;overflow-x:hidden;max-height:var(--list-height,205px);padding:2px 3px 8px;scrollbar-width:thin;scrollbar-color:#3b83d5 #14233d;overscroll-behavior:contain}
+.home-list.rows-1{--visible-rows:1;--list-height:215px}
+.home-list.rows-2{--visible-rows:2;--list-height:410px}
+.home-list.rows-4{--visible-rows:4;--list-height:800px}
+.home-card{display:flex;flex-direction:column;min-width:0;width:100%;overflow:hidden;text-align:right;background:#172945;border:1px solid #314c75;border-radius:14px;padding:0;color:#f5f7ff}
+.home-card img{display:block;width:100%;height:135px;object-fit:cover;background:#243a5c}
+.home-card-body{padding:8px 11px}
+.home-card strong{font-size:13px;line-height:1.8;display:block;overflow-wrap:anywhere}
+.home-list::-webkit-scrollbar{width:8px}.home-list::-webkit-scrollbar-thumb{background:#3979c7;border-radius:8px}
+@media(max-width:760px){.home-rows{padding:6px 14px 20px}.home-list{grid-auto-columns:145px}.home-list.rows-2{--list-height:350px}.home-list.rows-4{--list-height:680px}.home-card img{height:112px}.home-row-head h2{font-size:19px}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="profile">پروفایل اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -244,6 +259,7 @@ document.querySelectorAll(".directory-tab").forEach(function(b){b.addEventListen
 document.getElementById("directorySearch").addEventListener("input",renderDirectory);
 
 function render() {
+    if (!results || !count) return;
     var raw = input.value;
     var query = normalize(raw);
     results.innerHTML = "";
@@ -347,8 +363,9 @@ fetch("./data/members.json", {cache: "no-store"}).then(function(response) {
         }
     }
 }).catch(function(error) {
-    count.textContent = "خطا در دریافت اطلاعات اعضا";
-    results.innerHTML = "";
-    results.appendChild(el("div", "empty", "بارگذاری فهرست اعضا ناموفق بود: " + error.message));
+    if (count) count.textContent = "خطا در دریافت اطلاعات اعضا";
+    if (results) { results.innerHTML = ""; results.appendChild(el("div", "empty", "بارگذاری فهرست اعضا ناموفق بود: " + error.message)); }
+    var homeRows = document.getElementById("homeRows");
+    if (homeRows) homeRows.innerHTML = "<div class=\"empty\">بارگذاری اطلاعات با مشکل روبه‌رو شد.</div>";
 });
 </script></body></html>
