@@ -133,6 +133,36 @@ form.addEventListener("submit",function(ev){ev.preventDefault();var fd=new FormD
 edit.appendChild(form);main.appendChild(el("p","muted","نقش‌ها با ترتیب مشخص نمایش داده می‌شوند: نفر اول تهیه‌کننده و نفر دوم کارگردان. اطلاعات منبع بدون حدس و تغییر حفظ شده‌اند."));
 shell.appendChild(side);shell.appendChild(main);content.appendChild(shell);showTab("profile");try{history.replaceState(null,"",window.location.pathname+window.location.search+"#member="+encodeURIComponent(member.id));}catch(e){}
 }
+
+function buildHomeRows(){
+ var host=document.getElementById("homeRows");if(!host)return;host.innerHTML="";
+ function addRow(title,items,sub){
+  if(!items.length)return;
+  var section=el("section","home-row"),head=el("div","home-row-head");
+  head.appendChild(el("h2","",title));head.appendChild(el("span","",sub||""));
+  section.appendChild(head);var sc=el("div","home-scroller");sc.tabIndex=0;
+  sc.addEventListener("wheel",function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();sc.scrollLeft+=e.deltaY;}},{passive:false});
+  items.forEach(function(item){
+   var card=el("button","home-card");card.type="button";var im=el("img");
+   im.alt=item.name||item.title||"";im.loading="lazy";im.referrerPolicy="no-referrer";
+   if(item.photo_url){im.src=item.photo_url;im.onerror=function(){if(this.dataset.retry!=="1"){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(item.photo_url);return;}this.style.display="none";};}else{im.style.display="none";}
+   card.appendChild(im);var body=el("div","home-card-body");
+   body.appendChild(el("strong","",item.name||item.title||""));
+   body.appendChild(el("small","",item.sub||""));card.appendChild(body);
+   card.addEventListener("click",function(){if(item.member){showProfile(item.member);}else if(item.title){input.value=item.title;showTab("home");render();}});
+   sc.appendChild(card);
+  });
+  section.appendChild(sc);host.appendChild(section);
+ }
+ addRow("اعضای انجمن",members.slice(0,35).map(function(m){return {member:m,name:m.name,photo_url:m.photo_url,sub:"مشاهده رزومه عضو"};}),"اسکرول افقی یا چرخ موس");
+ var active=members.filter(function(m){return /فعال/.test(m.profile_text||"");});
+ addRow("اعضای فعال",active.slice(0,30).map(function(m){return {member:m,name:m.name,photo_url:m.photo_url,sub:"عضو فعال"};}),"");
+ var works=[];
+ members.forEach(function(m){projectsFromHistory(m.work_history).forEach(function(p){if(p.title&&works.length<80){works.push({member:m,title:p.title,photo_url:m.photo_url,sub:(p.role||"")+(p.year?" · "+latinDigits(p.year):"")});}});});
+ addRow("آثار و پروژه‌های ثبت‌شده",works.slice(0,35),"آثار استخراج‌شده از سوابق عمومی اعضا");
+ addRow("هنرمندان و عوامل تولید",members.slice(35,70).map(function(m){return {member:m,name:m.name,photo_url:m.photo_url,sub:"مشاهده سوابق حرفه‌ای"};}),"");
+}
+
 function render() {
     var raw = input.value;
     var query = normalize(raw);
@@ -226,8 +256,9 @@ fetch("./data/members.json", {cache: "no-store"}).then(function(response) {
     });
     document.getElementById("memberCount").textContent = members.length.toLocaleString("fa-IR");
     render();
+    buildHomeRows();
+    showTab("home");
     if (members.length) {
-        showProfile(members[0]);
         if (window.location.hash && window.location.hash.indexOf("#member=") === 0) {
             var requestedId = decodeURIComponent(window.location.hash.substring(8));
             var requestedMember = members.filter(function(item) { return item.id === requestedId; })[0];
