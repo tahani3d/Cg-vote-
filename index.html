@@ -71,11 +71,32 @@ nav button{cursor:pointer}
 .home-hero{margin:18px 22px;padding:30px 34px;border:1px solid #294a79;border-radius:22px;background:radial-gradient(circle at 85% 20%,#245b9d 0,transparent 34%),linear-gradient(110deg,#101d38,#173b6b);min-height:190px}.home-hero h1{font-size:clamp(25px,3vw,40px);line-height:1.7;margin:0 0 5px;color:#fff}.home-hero p{margin:0;color:#d1e1fb}.home-stats{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}.home-stats span{background:#102748;border:1px solid #345b8c;border-radius:13px;padding:8px 16px;color:#eaf2ff}.home-stats b{font-size:20px;color:#73b5ff}.home-rows{padding:0 22px}.home-row{margin:18px 0 24px}.home-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.home-row-head h2{font-size:21px;margin:0;color:#f4f7ff}.home-row-head span{font-size:12px;color:#9fb4d4}.home-scroller{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#3979c7 #14233d;overscroll-behavior-x:contain}.home-card{flex:0 0 190px;scroll-snap-align:start;overflow:hidden;border:1px solid #314b72;border-radius:16px;background:linear-gradient(160deg,#1b2b47,#111e34);color:#f5f7ff;text-align:right;padding:0;min-width:0}.home-card img{display:block;width:100%;height:150px;object-fit:cover;background:#263a5a}.home-card-body{padding:10px 12px}.home-card strong{display:block;font-size:14px;line-height:1.8;overflow-wrap:anywhere}.home-card small{display:block;color:#a9bddb;font-size:11px;line-height:1.8}.home-search{margin:20px 22px}.home-scroller::-webkit-scrollbar{height:8px}.home-scroller::-webkit-scrollbar-thumb{background:#3979c7;border-radius:9px}.home-card:hover{border-color:#58a2ff;transform:translateY(-2px)}@media(max-width:760px){.home-hero{margin:12px;padding:22px}.home-rows{padding:0 12px}.home-card{flex-basis:155px}.home-card img{height:125px}.home-row-head h2{font-size:18px}.home-search{margin:15px 12px}.project-card{grid-template-columns:58px minmax(0,1fr);grid-template-areas:'year details';gap:8px}.profile-hero h2{line-height:1.65}.section-title{line-height:1.7}}
 
 .directory-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.directory-head h1{margin:0;font-size:26px}.directory-head p{margin:2px 0}.directory-search{width:min(420px,100%)}.directory-search input{width:100%;background:#0d192d;border:1px solid #3a5277;color:#fff;border-radius:13px;padding:12px 15px;font:inherit}.directory-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 12px;border-bottom:1px solid #35496b;padding-bottom:12px}.directory-tab{min-width:110px;border-radius:25px;background:#1b2b47}.directory-tab.active{background:#2679df;border-color:#58a0fa;color:#fff}.directory-meta{color:#a9bdd4;font-size:13px;margin:8px 0 14px}.directory-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.directory-card{padding:0;overflow:hidden;text-align:right;background:#1a2943;border:1px solid #344c70;border-radius:16px;min-width:0}.directory-card img{width:100%;height:170px;object-fit:cover;display:block;background:#263b5c}.directory-card-body{padding:11px 13px}.directory-card strong{display:block;font-size:15px;line-height:1.8;overflow-wrap:anywhere}.directory-card small{display:block;color:#afc1dc;font-size:12px;line-height:1.9}.directory-card:hover{border-color:#5aa2ff;transform:translateY(-2px)}@media(max-width:600px){.directory-head h1{font-size:22px}.directory-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.directory-card img{height:125px}.directory-card-body{padding:8px}.directory-card strong{font-size:13px}}
+
+/* Homepage vertical scroll collections */
+.home-rows{padding:20px clamp(16px,3vw,48px) 36px;display:grid;gap:28px}
+.home-row{margin:0;min-width:0}
+.home-row-head{margin:0 0 12px;padding:0 4px}
+.home-row-head h2{font-size:23px;font-weight:900}
+.home-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));grid-auto-rows:190px;gap:13px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:4px 5px 12px;scrollbar-width:thin;scrollbar-color:#3979c7 #14233d}
+.home-list.rows-1{max-height:205px}
+.home-list.rows-2{max-height:395px}
+.home-list.rows-4{max-height:775px}
+.home-card{width:100%;height:190px;display:flex;flex-direction:column;align-items:stretch;text-align:right;padding:0;overflow:hidden;border:1px solid #314b72;border-radius:15px;background:#172844;color:#f5f7ff;min-width:0}
+.home-card img{display:block;width:100%;height:142px;object-fit:cover;background:#1d2d49}
+.home-card-body{padding:7px 11px;min-height:46px}
+.home-card strong{display:block;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.home-list::-webkit-scrollbar{width:8px}
+.home-list::-webkit-scrollbar-thumb{background:#3979c7;border-radius:8px}
+.home-card:hover{border-color:#58a2ff;transform:translateY(-1px)}
+#home .home-row:nth-child(1) .home-card{height:190px}
+@media(max-width:650px){.home-rows{padding:16px 14px 28px;gap:22px}.home-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px;gap:9px}.home-list.rows-1{max-height:175px}.home-list.rows-2{max-height:335px}.home-list.rows-4{max-height:655px}.home-card{height:160px}.home-card img{height:112px}.home-card strong{font-size:12px}}
+/* Hide unframed empty-data messages in resume */
+.resume-section .muted,.resume-section .empty{display:none!important}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="profile">پروفایل اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
-<section id="home"><div class="home-hero"><h1>اعتبار حرفه‌ای، با رأی جامعه ساخته می‌شود</h1><p>پلتفرم معرفی و ارزیابی هنرمندان، شرکت‌ها و آثار صنعت خلاق</p><div class="home-stats"><span><b id="memberCount">۶۸۹</b> هنرمند</span><span><b>۳</b> حوزه ارزیابی</span></div></div><div id="homeRows" class="home-rows"><div class="empty">در حال بارگذاری...</div></div><section class="panel home-search"><h2>جست‌وجوی اعضا</h2><div class="result-head"><span id="resultCount">در حال بارگذاری فهرست کامل...</span></div><div id="results" class="results"><div class="empty">در حال دریافت فهرست اعضا...</div></div></section></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1><p class="muted">اشخاص، شرکت‌ها و پروژه‌ها</p></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
-<section id="import" class="panel hidden"><h2>مرکز واردسازی</h2><p class="muted">نوع اطلاعاتی را که می‌خواهید ثبت کنید انتخاب کنید. اطلاعات فعلاً به‌صورت پیش‌نویس در همین مرورگر نگهداری می‌شود.</p><div class="grid"><button type="button" class="tile import-choice" data-kind="person"><b>＋ ثبت شخص</b><p class="muted">ایجاد پیش‌نویس پروفایل فردی</p></button><button type="button" class="tile import-choice" data-kind="company"><b>＋ ثبت شرکت</b><p class="muted">ثبت اطلاعات اولیه سازمان</p></button><button type="button" class="tile import-choice" data-kind="project"><b>＋ ثبت پروژه</b><p class="muted">ثبت اثر و عوامل تولید</p></button></div><div id="importFormHost"></div><div id="importNotice" class="note hidden" role="status" aria-live="polite"></div><p class="muted">اطلاعات واردشده تا زمان ایجاد سامانه حساب کاربری و بررسی مدیر، عمومی نمی‌شوند.</p></section>
-<section id="vote" class="panel hidden"><h2>امتیازدهی</h2><p class="muted">دسته هدف ارزیابی را انتخاب کنید. در این نسخه امکان ثبت رأی وجود ندارد؛ چون احراز هویت رأی‌دهنده و پایگاه داده رأی‌گیری هنوز راه‌اندازی نشده است.</p><div class="grid"><button type="button" class="tile vote-choice" data-kind="person"><b>ارزیابی شخص</b><p class="muted">مشاهده و انتخاب عضو برای ارزیابی</p></button><button type="button" class="tile vote-choice" data-kind="project"><b>ارزیابی پروژه</b><p class="muted">بخش پروژه‌ها پس از تکمیل بانک پروژه‌ها فعال می‌شود</p></button><button type="button" class="tile vote-choice" data-kind="company"><b>ارزیابی شرکت</b><p class="muted">بخش شرکت‌ها پس از تکمیل بانک شرکت‌ها فعال می‌شود</p></button></div><div id="voteNotice" class="note hidden" role="status" aria-live="polite"></div><div id="votePersonSearch" class="hidden"><label class="field">جست‌وجوی شخص برای مشاهده پروفایل<input id="votePersonInput" type="search" placeholder="نام عضو را وارد کنید"></label><div id="votePersonResults" class="results"></div></div></section>
+<section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
+<section id="import" class="panel hidden"><h2>مرکز واردسازی</h2><div class="grid"><button type="button" class="tile import-choice" data-kind="person"><b>＋ ثبت شخص</b><p class="muted">ایجاد پیش‌نویس پروفایل فردی</p></button><button type="button" class="tile import-choice" data-kind="company"><b>＋ ثبت شرکت</b><p class="muted">ثبت اطلاعات اولیه سازمان</p></button><button type="button" class="tile import-choice" data-kind="project"><b>＋ ثبت پروژه</b><p class="muted">ثبت اثر و عوامل تولید</p></button></div><div id="importFormHost"></div><div id="importNotice" class="note hidden" role="status" aria-live="polite"></div></section>
+<section id="vote" class="panel hidden"><h2>امتیازدهی</h2><div class="grid"><button type="button" class="tile vote-choice" data-kind="person"><b>ارزیابی شخص</b><p class="muted">مشاهده و انتخاب عضو برای ارزیابی</p></button><button type="button" class="tile vote-choice" data-kind="project"><b>ارزیابی پروژه</b><p class="muted">بخش پروژه‌ها پس از تکمیل بانک پروژه‌ها فعال می‌شود</p></button><button type="button" class="tile vote-choice" data-kind="company"><b>ارزیابی شرکت</b><p class="muted">بخش شرکت‌ها پس از تکمیل بانک شرکت‌ها فعال می‌شود</p></button></div><div id="voteNotice" class="note hidden" role="status" aria-live="polite"></div><div id="votePersonSearch" class="hidden"><label class="field">جست‌وجوی شخص برای مشاهده پروفایل<input id="votePersonInput" type="search" placeholder="نام عضو را وارد کنید"></label><div id="votePersonResults" class="results"></div></div></section>
 <footer class="footer">CG VOTE · داده‌های اعضا از فهرست عمومی انجمن صنفی فیلم‌سازان انیمیشن ایران · اطلاعات منبع به‌معنی احراز هویت در CG Vote نیست.</footer></main>
 <script>
 var members = [];
@@ -119,51 +140,77 @@ var si=el("div");si.appendChild(el("div","side-name",name));si.appendChild(el("s
 var sn=el("div","side-nav");[["#resume-intro","معرفی"],["#resume-projects","سوابق و آثار"],["#resume-education","تحصیلات"],["#resume-festivals","جشنواره‌ها"],["#resume-edit","ویرایش رزومه"]].forEach(function(x){var a=el("a","",x[1]);a.href=x[0];sn.appendChild(a);});side.appendChild(sn);
 var main=el("div","profile-main"),hero=el("section","profile-hero");hero.appendChild(el("h2","",name));hero.appendChild(el("div","profile-meta",specialty||"فعال در صنعت انیمیشن"));var src=el("a","source-link","مشاهده صفحه اصلی انجمن ↗");src.href=member.url||"#";src.target="_blank";src.rel="noopener";hero.appendChild(src);main.appendChild(hero);
 function sec(id,title){var x=el("section","resume-section");x.id=id;x.appendChild(el("h3","section-title",title));main.appendChild(x);return x;}
-sec("resume-intro","معرفی حرفه‌ای").appendChild(el("div","intro",intro||"معرفی حرفه‌ای هنوز توسط صاحب پروفایل تکمیل نشده است."));
+var introSection=sec("resume-intro","معرفی حرفه‌ای");if(intro){introSection.appendChild(el("div","intro",intro));}else{introSection.classList.add("hidden");}
 var ps=sec("resume-projects","سوابق کاری و پروژه‌ها"),list=el("div","project-list");
 projects.forEach(function(p){var c=el("article","project-card");c.appendChild(el("div","project-title",p.title||"اثر بدون عنوان"));var meta=el("div","project-meta");[["سمت / تخصص",p.role],["تهیه‌کننده",p.producer],["کارگردان",p.director]].forEach(function(x){if(x[1]){var cell=el("div","meta-cell");cell.appendChild(el("b","",x[0]));cell.appendChild(el("span","",x[1]));meta.appendChild(cell);}});c.appendChild(meta);if(p.year)c.appendChild(el("span","year","سال تولید: "+latinDigits(p.year)));list.appendChild(c);});
-if(!projects.length)list.appendChild(el("div","empty","هنوز اثری ثبت نشده است."));ps.appendChild(list);
-var ed=sec("resume-education","تحصیلات");(member.education||[]).forEach(function(x){ed.appendChild(el("div","plain-item",x));});if(!(member.education||[]).length)ed.appendChild(el("div","muted","اطلاعات تحصیلی ثبت نشده است."));var skills=member.skills||member.specialties||[];if(typeof skills==="string")skills=skills.split(/[،,؛;]/).map(function(x){return x.trim();}).filter(Boolean);if(skills.length){var sk=sec("resume-skills","مهارت‌ها");skills.forEach(function(x){sk.appendChild(el("span","skill-pill",x));});}
-var fs=sec("resume-festivals","جشنواره‌ها و افتخارات");(member.festivals||[]).forEach(function(x){fs.appendChild(el("div","plain-item",x));});if(!(member.festivals||[]).length)fs.appendChild(el("div","muted","موردی در منبع عمومی ثبت نشده است."));
-var edit=sec("resume-edit","تکمیل و ویرایش رزومه");edit.appendChild(el("div","note","پیش‌نویس تغییرات فعلاً فقط در همین مرورگر ذخیره می‌شود؛ انتشار عمومی و همگام‌سازی سروری هنوز فعال نیست."));
+if(!projects.length)ps.classList.add("hidden");else ps.appendChild(list);
+var ed=sec("resume-education","تحصیلات");(member.education||[]).forEach(function(x){ed.appendChild(el("div","plain-item",x));});if(!(member.education||[]).length)ed.classList.add("hidden");var skills=member.skills||member.specialties||[];if(typeof skills==="string")skills=skills.split(/[،,؛;]/).map(function(x){return x.trim();}).filter(Boolean);if(skills.length){var sk=sec("resume-skills","مهارت‌ها");skills.forEach(function(x){sk.appendChild(el("span","skill-pill",x));});}
+var fs=sec("resume-festivals","جشنواره‌ها و افتخارات");(member.festivals||[]).forEach(function(x){fs.appendChild(el("div","plain-item",x));});if(!(member.festivals||[]).length)fs.classList.add("hidden");
+var edit=sec("resume-edit","تکمیل و ویرایش رزومه");
 var form=el("form",""),fields=el("div","form-grid");
 function field(label,key,value,full,multi){var w=el("label","field"+(full?" full":""));w.appendChild(el("span","",label));var input=el(multi?"textarea":"input");input.name=key;input.value=value||"";w.appendChild(input);fields.appendChild(w);}
 field("نام و نام خانوادگی","name",name,false,false);field("تخصص / عنوان حرفه‌ای","specialty",specialty,false,false);field("معرفی کوتاه","intro",intro,true,true);
 field("سوابق آثار (هر اثر در یک خط: عنوان | سمت | تهیه‌کننده | کارگردان | سال)","projects",projects.map(function(p){return [p.title,p.role,p.producer,p.director,p.year].join(" | ");}).join("\n"),true,true);form.appendChild(fields);
 var actions=el("div","form-actions"),save=el("button","primary","ذخیره پیش‌نویس");save.type="submit";actions.appendChild(save);var reset=el("button","","حذف پیش‌نویس");reset.type="button";reset.addEventListener("click",function(){var all={};try{all=JSON.parse(localStorage.getItem("cgvote_profile_drafts")||"{}");}catch(e){}delete all[member.id];localStorage.setItem("cgvote_profile_drafts",JSON.stringify(all));showProfile(member);});actions.appendChild(reset);form.appendChild(actions);
 form.addEventListener("submit",function(ev){ev.preventDefault();var fd=new FormData(form),parsed=String(fd.get("projects")||"").split("\n").map(function(line){var q=line.split("|").map(function(x){return x.trim();});return {title:q[0]||"",role:q[1]||"",producer:q[2]||"",director:q[3]||"",year:latinDigits(q[4]||"")};}).filter(function(p){return p.title||p.role||p.producer||p.director||p.year;});var all={};try{all=JSON.parse(localStorage.getItem("cgvote_profile_drafts")||"{}");}catch(e){}all[member.id]={name:String(fd.get("name")||""),specialty:String(fd.get("specialty")||""),intro:String(fd.get("intro")||""),projects:parsed};localStorage.setItem("cgvote_profile_drafts",JSON.stringify(all));showProfile(member);});
-edit.appendChild(form);main.appendChild(el("p","muted","نقش‌ها با ترتیب مشخص نمایش داده می‌شوند: نفر اول تهیه‌کننده و نفر دوم کارگردان. اطلاعات منبع بدون حدس و تغییر حفظ شده‌اند."));
+edit.appendChild(form);
 shell.appendChild(side);shell.appendChild(main);content.appendChild(shell);showTab("profile");try{history.replaceState(null,"",window.location.pathname+window.location.search+"#member="+encodeURIComponent(member.id));}catch(e){}
 }
 
+
 function buildHomeRows(){
  var host=document.getElementById("homeRows");if(!host)return;host.innerHTML="";
- function addRow(title,items,sub){
-  if(!items.length)return;
+ function makeCard(item){
+  var card=el("button","home-card");card.type="button";
+  if(item.photo){var im=el("img");im.alt=item.title||"";im.loading="lazy";im.referrerPolicy="no-referrer";im.src=item.photo;im.onerror=function(){this.style.display="none";};card.appendChild(im);}
+  var body=el("div","home-card-body");body.appendChild(el("strong","",item.title||""));
+  card.appendChild(body);
+  if(item.member)card.addEventListener("click",function(){showProfile(item.member);});
+  return card;
+ }
+ function addSection(title,items,visibleRows,kind){
   var section=el("section","home-row"),head=el("div","home-row-head");
-  head.appendChild(el("h2","",title));head.appendChild(el("span","",sub||""));
-  section.appendChild(head);var sc=el("div","home-scroller");sc.tabIndex=0;
-  sc.addEventListener("wheel",function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();sc.scrollLeft+=e.deltaY;}},{passive:false});
-  items.forEach(function(item){
-   var card=el("button","home-card");card.type="button";var im=el("img");
-   im.alt=item.name||item.title||"";im.loading="lazy";im.referrerPolicy="no-referrer";
-   if(item.photo_url){im.src=item.photo_url;im.onerror=function(){if(this.dataset.retry!=="1"){this.dataset.retry="1";this.src="https://images.weserv.nl/?url="+encodeURIComponent(item.photo_url);return;}this.style.display="none";};}else{im.style.display="none";}
-   card.appendChild(im);var body=el("div","home-card-body");
-   body.appendChild(el("strong","",item.name||item.title||""));
-   body.appendChild(el("small","",item.sub||""));card.appendChild(body);
-   card.addEventListener("click",function(){if(item.member){showProfile(item.member);}else if(item.title){input.value=item.title;showTab("home");render();}});
-   sc.appendChild(card);
-  });
+  head.appendChild(el("h2","",title));section.appendChild(head);
+  var sc=el("div","home-list rows-"+visibleRows);sc.setAttribute("tabindex","0");
+  items.forEach(function(item){sc.appendChild(makeCard(item));});
   section.appendChild(sc);host.appendChild(section);
  }
- addRow("اعضای انجمن",members.slice(0,35).map(function(m){return {member:m,name:m.name,photo_url:m.photo_url,sub:"مشاهده رزومه عضو"};}),"اسکرول افقی یا چرخ موس");
- var active=members.filter(function(m){return /فعال/.test(m.profile_text||"");});
- addRow("اعضای فعال",active.slice(0,30).map(function(m){return {member:m,name:m.name,photo_url:m.photo_url,sub:"عضو فعال"};}),"");
- var works=[];
- members.forEach(function(m){projectsFromHistory(m.work_history).forEach(function(p){if(p.title&&works.length<80){works.push({member:m,title:p.title,photo_url:m.photo_url,sub:(p.role||"")+(p.year?" · "+latinDigits(p.year):"")});}});});
- addRow("آثار و پروژه‌های ثبت‌شده",works.slice(0,35),"آثار استخراج‌شده از سوابق عمومی اعضا");
- addRow("هنرمندان و عوامل تولید",members.slice(35,70).map(function(m){return {member:m,name:m.name,photo_url:m.photo_url,sub:"مشاهده سوابق حرفه‌ای"};}),"");
+ var projects=[];
+ members.forEach(function(m){
+  var posterList=Array.isArray(m.projects)?m.projects:[];
+  if(posterList.length){
+   posterList.forEach(function(p){if(p&&typeof p==="object"&&p.title){projects.push({title:p.title,photo:p.poster_url||p.image_url||p.photo_url||"",member:m});}});
+  }else{
+   projectsFromHistory(m.work_history).forEach(function(p){if(p.title){projects.push({title:p.title,photo:"",member:m});}});
+  }
+ });
+ var uniqueProjects=[],seenProjects={};
+ projects.forEach(function(p){var key=normalize(p.title);if(key&&!seenProjects[key]){seenProjects[key]=true;uniqueProjects.push(p);}});
+ addSection("پروژه‌ها",uniqueProjects,1,"projects");
+ var studios=[];
+ var studioSeen={};
+ members.forEach(function(m){
+  (Array.isArray(m.companies)?m.companies:[]).forEach(function(c){
+   var item=typeof c==="string"?{name:c}:c;
+   if(item&&item.name&&!studioSeen[normalize(item.name)]){studioSeen[normalize(item.name)]=true;studios.push({title:item.name,photo:item.logo_url||item.image_url||"",member:m});}
+  });
+ });
+ addSection("استودیوها",studios,2,"studios");
+ function membershipDate(m){
+  var text=m.profile_text||"",match=text.match(/تاریخ شروع عضویت[\s\S]{0,80}?((?:13|14)[۰-۹0-9]{2}[^\n]*)/);
+  return match?dateValue(match[1]):dateValue(m.imported_at||"");
+ }
+ var byNewest=members.slice().sort(function(a,b){return dateValue(b.imported_at)-dateValue(a.imported_at)||membershipDate(b)-membershipDate(a);});
+ var byUpdated=members.slice().sort(function(a,b){return dateValue(b.updated_at||b.last_updated||b.imported_at)-dateValue(a.updated_at||a.last_updated||a.imported_at);});
+ var byRated=members.filter(function(m){return Number(m.rating||m.average_rating||0)>0;}).sort(function(a,b){return Number(b.rating||b.average_rating||0)-Number(a.rating||a.average_rating||0);});
+ var byLatest=members.slice().sort(function(a,b){return dateValue(b.updated_at||b.imported_at)-dateValue(a.updated_at||a.imported_at);});
+ function people(items){return items.map(function(m){return {title:m.name,photo:m.photo_url||"",member:m};});}
+ addSection("اعضا · آخرین ثبت‌نام‌ها",people(byNewest),4,"members");
+ addSection("اعضا · آخرین به‌روزرسانی‌ها",people(byUpdated),4,"members");
+ addSection("اعضا · آخرین امتیازها",people(byRated),4,"members");
+ addSection("اعضا · تازه‌ترین فعالیت‌ها",people(byLatest),4,"members");
 }
+
 
 
 var directoryKind="persons";
