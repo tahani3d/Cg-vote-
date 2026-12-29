@@ -557,7 +557,7 @@ function addSection(title,items,visibleRows){
   var emptyBanner=memberSection.querySelector(".members-empty");
   if(memberList.children.length){
    memberList.style.display="";
-   if(emptyBanner)emptyBanner.style.display="none";
+   if(emptyBanner&&emptyBanner.parentNode)emptyBanner.parentNode.removeChild(emptyBanner);
   }else{
    memberList.style.display="";
    if(!emptyBanner){
