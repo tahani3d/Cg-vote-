@@ -300,6 +300,13 @@ nav button{cursor:pointer}
 #home .specialty-tab{flex:0 0 auto!important;white-space:nowrap!important}
 #home .members-empty{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:96px;margin:8px 0 12px;padding:20px;border:1px solid #344968;border-radius:14px;background:linear-gradient(110deg,#17263f,#20375a);color:#e6efff;font-size:clamp(16px,2.4vw,21px);font-weight:700;text-align:center;line-height:1.7}
 #home .home-row{min-width:0!important}
+
+/* Empty results must never collapse the members section or its tabs */
+#home .home-row:has(.members-empty){display:block!important;visibility:visible!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#home .home-row:has(.members-empty) .specialty-tabs{display:flex!important;visibility:visible!important}
+#home .home-row:has(.members-empty) .home-list{display:none!important}
+#home .home-row:has(.members-empty) .members-empty{display:flex!important;visibility:visible!important}
+#home .home-row:has(.members-empty) .home-row-head{display:flex!important}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -349,20 +356,21 @@ var count = document.getElementById("resultCount");
 function latinDigits(v){var m={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};return String(v||"").replace(/[۰-۹٠-٩]/g,function(c){return m[c]||c;});}
 function projectsFromHistory(lines){
  var out=[],i=0;lines=Array.isArray(lines)?lines:[];
+ function isYear(value){return /^(?:13|14|19|20)[۰-۹٠-٩0-9]{2}(?:\s*[-–]\s*[۰-۹٠-٩0-9]{2,4})?$/.test(String(value||"").trim());}
  while(i<lines.length){
   var title=String(lines[i]||"").trim();
   if(!title){i++;continue;}
-  var role=String(lines[i+1]||"").trim(),producer="",director="",year="";
-  var next=i+2,limit=Math.min(lines.length,i+5),values=[];
-  while(next<limit){
-   var value=String(lines[next]||"").trim();
-   if(/^(13|14|19|20)[۰-۹٠-٩0-9]{2}(?:\s*[-–]\s*[۰-۹٠-٩0-9]{2,4})?$/.test(value)){year=latinDigits(value);next++;break;}
-   values.push(value);next++;
+  var role=String(lines[i+1]||"").trim(),producer="",director="",year="",j=i+2,credits=[];
+  while(j<lines.length&&j<i+6&&!isYear(lines[j])){
+   var v=String(lines[j]||"").trim();
+   if(v)credits.push(v);
+   j++;
   }
-  if(values.length>0)producer=values[0];
-  if(values.length>1)director=values[1];
+  if(j<lines.length&&isYear(lines[j])){year=latinDigits(String(lines[j]).trim());j++;}
+  if(credits.length)producer=credits[0];
+  if(credits.length>1)director=credits[1];
   out.push({title:title,role:role,producer:producer,director:director,year:year});
-  i=Math.max(next,i+2);
+  i=j>i?j:i+2;
  }
  return out;
 }
@@ -550,7 +558,7 @@ function addSection(title,items,visibleRows){
    memberList.style.display="";
    if(emptyBanner)emptyBanner.style.display="none";
   }else{
-   memberList.style.display="none";
+   memberList.style.display="";
    if(!emptyBanner){
     emptyBanner=el("div","members-empty","بدون نتیجه");
     emptyBanner.setAttribute("role","status");
