@@ -294,6 +294,12 @@ nav button{cursor:pointer}
  #profileContent .project-title{font-size:13px!important}
  #profileContent .meta-cell{font-size:10px!important}
 }
+
+/* Keep specialty tabs visible even when the selected filter has no matches */
+#home .specialty-tabs{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;min-height:42px!important;padding:4px 2px 8px!important;scrollbar-width:thin!important;overscroll-behavior-x:contain!important}
+#home .specialty-tab{flex:0 0 auto!important;white-space:nowrap!important}
+#home .members-empty{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:96px;margin:8px 0 12px;padding:20px;border:1px solid #344968;border-radius:14px;background:linear-gradient(110deg,#17263f,#20375a);color:#e6efff;font-size:clamp(16px,2.4vw,21px);font-weight:700;text-align:center;line-height:1.7}
+#home .home-row{min-width:0!important}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -539,7 +545,20 @@ function addSection(title,items,visibleRows){
    if(filter&& !memberRoles(m).some(function(r){return normalize(r)===filter;}))return;
    memberList.appendChild(makeCard({title:m.name,photo:m.photo_url||"",member:m}));
   });
-  memberList.style.display=memberList.children.length?"":"none";
+  var emptyBanner=memberSection.querySelector(".members-empty");
+  if(memberList.children.length){
+   memberList.style.display="";
+   if(emptyBanner)emptyBanner.style.display="none";
+  }else{
+   memberList.style.display="none";
+   if(!emptyBanner){
+    emptyBanner=el("div","members-empty","بدون نتیجه");
+    emptyBanner.setAttribute("role","status");
+    emptyBanner.setAttribute("aria-live","polite");
+    memberSection.appendChild(emptyBanner);
+   }
+   emptyBanner.style.display="flex";
+  }
   allBtn.classList.toggle("active",!filter);
   specialtyBar.querySelectorAll("[data-specialty]").forEach(function(btn){btn.classList.toggle("active",btn.getAttribute("data-specialty")===filter);});
  }
