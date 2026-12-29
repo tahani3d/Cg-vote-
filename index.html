@@ -521,24 +521,25 @@ function addSection(title,items,visibleRows){
   {label:"مدیر پروژه",keys:["مدیر پروژه","project manager"]}
  ];
  function memberRoles(m){
-  var arr=Array.isArray(m.work_history)?m.work_history:[],found={},i=0;
-  while(i<arr.length){
-   var raw=String(arr[i+1]||"").replace(/\s+/g," ").trim();
-   var role=raw.split(/\s+-\s+/)[0].trim();
-   var normalized=normalize(role);
-   if(normalized){
-    jobTaxonomy.forEach(function(job){
-     if(found[job.label])return;
-     var hit=job.keys.some(function(key){return normalized.indexOf(normalize(key))>=0;});
-     if(hit)found[job.label]=true;
+  var arr=Array.isArray(m.work_history)?m.work_history:[],found={},candidates=[];
+  if(m.specialty)candidates.push(String(m.specialty));
+  if(m.profession)candidates.push(String(m.profession));
+  arr.forEach(function(value){
+   var line=String(value||"").replace(/\s+/g," ").trim();
+   if(line)candidates.push(line);
+  });
+  candidates.forEach(function(line){
+   var normalized=normalize(line);
+   if(!normalized)return;
+   jobTaxonomy.forEach(function(job){
+    if(found[job.label])return;
+    var hit=job.keys.some(function(key){
+     var needle=normalize(key);
+     return needle&&normalized.indexOf(needle)>=0;
     });
-   }
-   var yearIndex=-1;
-   for(var j=i+2;j<Math.min(arr.length,i+7);j++){
-    if(/^(?:13|14|19|20)[۰-۹٠-٩0-9]{2}$/.test(String(arr[j]||"").trim())){yearIndex=j;break;}
-   }
-   i=yearIndex>=0?yearIndex+1:i+5;
-  }
+    if(hit)found[job.label]=true;
+   });
+  });
   return jobTaxonomy.filter(function(job){return !!found[job.label];}).map(function(job){return job.label;});
  }
  jobTaxonomy.forEach(function(job){specialtyMap[normalize(job.label)]=job.label;});
