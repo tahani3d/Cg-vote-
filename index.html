@@ -307,6 +307,49 @@ nav button{cursor:pointer}
 #home .home-row:has(.members-empty) .home-list{display:none!important}
 #home .home-row:has(.members-empty) .members-empty{display:flex!important;visibility:visible!important}
 #home .home-row:has(.members-empty) .home-row-head{display:flex!important}
+
+/* Profile layout repair: keep resume content in normal flow */
+#profile .profile-shell{align-items:start}
+#profile .profile-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+#profile .profile-main>.resume-section,
+#profile .profile-main>.profile-hero{width:100%;min-width:0;margin:0}
+#profile .profile-main>#resume-intro,
+#profile .profile-main>#resume-projects,
+#profile .profile-main>#resume-education,
+#profile .profile-main>#resume-skills,
+#profile .profile-main>#resume-festivals,
+#profile .profile-main>#resume-edit{grid-column:auto;grid-row:auto}
+#profile .project-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+#profile .project-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:0;padding:13px 15px;line-height:1.8}
+#profile .project-details{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
+#profile .project-title{display:block;width:100%;margin:0;font-size:clamp(15px,2.1vw,18px);line-height:1.9;overflow-wrap:anywhere;word-break:normal}
+#profile .project-meta{display:flex;flex-direction:column;gap:3px;width:100%;margin:0;min-width:0}
+#profile .meta-cell{display:block;width:100%;padding:0;background:transparent;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+#profile .meta-cell b{display:inline;font-size:12px;margin-left:5px}
+#profile .year{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;max-width:100%;margin:2px 0 0;padding:4px 11px;font-size:14px;line-height:1.8;white-space:normal}
+#profile .plain-item{width:100%;min-width:0;overflow-wrap:anywhere;line-height:1.9}
+#profile .skill-pill{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#profile .section-title{width:100%;min-width:0;line-height:1.8;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #profile .profile-shell{display:flex;flex-direction:column;gap:10px}
+ #profile .side-card{width:100%;display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px}
+ #profile .profile-photo{width:100%;height:125px;grid-row:span 3}
+ #profile .side-nav{grid-column:1/-1}
+ #profile .profile-hero{min-height:0;padding:20px}
+ #profile .profile-hero h2{font-size:clamp(23px,6vw,30px);line-height:1.7}
+ #profile .profile-meta{font-size:15px;line-height:1.9}
+ #profile .resume-section{padding:13px}
+ #profile .section-title{font-size:18px;margin:0 0 12px;padding:7px 10px}
+ #profile .project-card{padding:12px}
+ #profile .project-title{font-size:16px}
+ #profile .meta-cell{font-size:13px}
+}
+@media(max-width:380px){
+ #profile .side-card{grid-template-columns:82px minmax(0,1fr)}
+ #profile .profile-photo{height:105px}
+ #profile .resume-section{padding:10px}
+ #profile .project-card{padding:10px}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="brand-word"><strong>CG <span>Vote</span> ☑</strong></div><div class="brand-caption">انجمن صنفی هنرمندان انیمیشن، سینما و بازی‌های رایانه‌ای</div></div><nav class="main-nav"><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="directory">اعضا</button><button class="navbtn" data-tab="vote">امتیازدهی</button><button class="navbtn" data-tab="import">واردسازی</button></nav><div class="header-search"><input id="search" type="search" autocomplete="off" placeholder="جستجو در اعضا..." aria-label="جست‌وجوی نام اعضا"><button id="clear" type="button" aria-label="پاک کردن">⌕</button></div></header>
 <section id="home"><div id="homeRows" class="home-rows"><div class="empty">...</div></div></section><section id="directory" class="panel hidden"><div class="directory-head"><div><h1>فهرست جامعه CG Vote</h1></div><div class="directory-search"><input id="directorySearch" type="search" placeholder="جست‌وجو در این فهرست..."></div></div><div class="directory-tabs"><button type="button" class="directory-tab active" data-kind="persons">اشخاص</button><button type="button" class="directory-tab" data-kind="companies">شرکت‌ها</button><button type="button" class="directory-tab" data-kind="projects">پروژه‌ها</button></div><div class="directory-meta" id="directoryMeta">آخرین اعضای ثبت‌شده</div><div id="directoryCards" class="directory-cards"><div class="empty">در حال بارگذاری...</div></div></section><section id="profile" class="hidden"><div id="profileContent"><div class="empty">در حال آماده‌سازی رزومه...</div></div></section>
@@ -726,46 +769,3 @@ fetch("./data/members.json", {cache: "no-store"}).then(function(response) {
 });
 </script></body></html>
 /* Profile layout repair: keep resume content in normal flow */
-
-/* Profile layout repair: keep resume content in normal flow */
-#profile .profile-shell{align-items:start}
-#profile .profile-main{display:flex;flex-direction:column;gap:14px;min-width:0}
-#profile .profile-main>.resume-section,
-#profile .profile-main>.profile-hero{width:100%;min-width:0;margin:0}
-#profile .profile-main>#resume-intro,
-#profile .profile-main>#resume-projects,
-#profile .profile-main>#resume-education,
-#profile .profile-main>#resume-skills,
-#profile .profile-main>#resume-festivals,
-#profile .profile-main>#resume-edit{grid-column:auto;grid-row:auto}
-#profile .project-list{display:flex;flex-direction:column;gap:10px;min-width:0}
-#profile .project-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:0;padding:13px 15px;line-height:1.8}
-#profile .project-details{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
-#profile .project-title{display:block;width:100%;margin:0;font-size:clamp(15px,2.1vw,18px);line-height:1.9;overflow-wrap:anywhere;word-break:normal}
-#profile .project-meta{display:flex;flex-direction:column;gap:3px;width:100%;margin:0;min-width:0}
-#profile .meta-cell{display:block;width:100%;padding:0;background:transparent;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
-#profile .meta-cell b{display:inline;font-size:12px;margin-left:5px}
-#profile .year{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;max-width:100%;margin:2px 0 0;padding:4px 11px;font-size:14px;line-height:1.8;white-space:normal}
-#profile .plain-item{width:100%;min-width:0;overflow-wrap:anywhere;line-height:1.9}
-#profile .skill-pill{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#profile .section-title{width:100%;min-width:0;line-height:1.8;white-space:normal;overflow-wrap:anywhere}
-@media(max-width:760px){
- #profile .profile-shell{display:flex;flex-direction:column;gap:10px}
- #profile .side-card{width:100%;display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px}
- #profile .profile-photo{width:100%;height:125px;grid-row:span 3}
- #profile .side-nav{grid-column:1/-1}
- #profile .profile-hero{min-height:0;padding:20px}
- #profile .profile-hero h2{font-size:clamp(23px,6vw,30px);line-height:1.7}
- #profile .profile-meta{font-size:15px;line-height:1.9}
- #profile .resume-section{padding:13px}
- #profile .section-title{font-size:18px;margin:0 0 12px;padding:7px 10px}
- #profile .project-card{padding:12px}
- #profile .project-title{font-size:16px}
- #profile .meta-cell{font-size:13px}
-}
-@media(max-width:380px){
- #profile .side-card{grid-template-columns:82px minmax(0,1fr)}
- #profile .profile-photo{height:105px}
- #profile .resume-section{padding:10px}
- #profile .project-card{padding:10px}
-}
